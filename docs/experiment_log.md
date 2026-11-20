@@ -93,3 +93,41 @@
 **Saved output:** `results/serial_case2_N4_r0.2_steps2.txt`
 
 **Status:** Passed.
+
+
+---
+
+## Experiment 004 — Configurable Grid Size and Case Selection
+
+**Date:** 2026-11-20
+
+**Objective:** Verify that the serial solver correctly accepts command-line arguments for the heating configuration and grid size.
+
+**Implementation:** Added parsing and validation of `--case` and `--N`.
+
+**Configuration:** α = 1, r = 0.2, 2 time steps.
+
+**Results:**
+
+| Case | N | Grid | Δt | Center after 2 steps |
+|---|---|---|---|---|
+| 1 | 4 | 5 × 5 | 0.0125 | 0.16 |
+| 2 | 8 | 9 × 9 | 0.003125 | 0 |
+| 1 | 16 | 17 × 17 | 0.00078125 | 0 |
+
+**Observations:**
+
+- The program accepts different values of N without recompilation.
+- Boundary temperatures remain fixed.
+- Larger grids have smaller time steps for the same r.
+- Complete grids are displayed only when N ≤ 8.
+- The simulation produces the expected results for all three configurations.
+
+**Saved outputs:**
+- `results/cli_case1_N4.txt`
+- `results/cli_case2_N8.txt`
+- `results/cli_case1_N16.txt`
+
+**Conclusion:** Command-line case selection and configurable grid size are working correctly.
+
+**Status:** Passed.

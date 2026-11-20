@@ -2,10 +2,67 @@
 #include <iostream>
 #include <vector>
 #include <utility>
+#include <string>
+#include <exception>
 
-int main() {
-    // Number of intervals per direction
-    const int N = 4;
+
+int main(int argc, char* argv[]) {
+
+
+    
+    // Default simulation parameters
+    int case_id = 1;
+    int N = 4;
+
+    // Read command-line arguments in pairs
+    for (int k = 1; k < argc; k += 2) {
+
+        if (k + 1 >= argc) {
+            std::cerr << "Error: missing value for "
+                      << argv[k] << '\n';
+            return 1;
+        }
+
+        std::string option = argv[k];
+        std::string value = argv[k + 1];
+
+        if (option == "--case") {
+            if (value == "1") {
+                case_id = 1;
+            }
+            else if (value == "2") {
+                case_id = 2;
+            }
+            else {
+                std::cerr << "Error: case must be 1 or 2\n";
+                return 1;
+            }
+        }
+        else if (option == "--N") {
+            try {
+                std::size_t used = 0;
+                N = std::stoi(value, &used);
+
+                if (used != value.size() || N < 2) {
+                    std::cerr << "Error: N must be an integer >= 2\n";
+                    return 1;
+                }
+            }
+            catch (const std::exception&) {
+                std::cerr << "Error: invalid grid size N\n";
+                return 1;
+            }
+        }
+        else {
+            std::cerr << "Error: unknown option "
+                      << option << '\n';
+            return 1;
+        }
+    }
+
+
+
+
 
     // Heat simulation parameters
     const double alpha = 1.0;
@@ -25,8 +82,7 @@ int main() {
     };
 
     
-    // Select the heating configuration
-    const int case_id = 2;
+    
 
     // Initialize the boundary conditions
     for (int j = 0; j <= N; ++j) {
@@ -72,21 +128,28 @@ int main() {
         }
 
         // New temperatures become the current temperatures
+        
+        // New temperatures become the current temperatures
         u.swap(u_new);
 
-        std::cout << "\nGrid after step " << step << ":\n";
+        // Print the complete grid only for small N
+        if (N <= 8) {
 
-    for (int j = N; j >= 0; --j) {
-        for (int i = 0; i <= N; ++i) {
-            std::cout << u[idx(i, j)] << "\t";
+            std::cout << "\nGrid after step " << step << ":\n";
+
+            for (int j = N; j >= 0; --j) {
+                for (int i = 0; i <= N; ++i) {
+                    std::cout << u[idx(i, j)] << "\t";
+                }
+                std::cout << "\n";
+            }
         }
-        std::cout << "\n";
-    }
 
+        // Always print a short summary
         std::cout << "Step " << step
                   << " time=" << step * dt
-                  << " top-middle=" << u[idx(2, 3)]
-                  << " center=" << u[idx(2, 2)]
+                  << " top-middle=" << u[idx(N / 2, N - 1)]
+                  << " center=" << u[idx(N / 2, N / 2)]
                   << '\n';
     }
 
