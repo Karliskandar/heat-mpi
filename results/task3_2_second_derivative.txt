@@ -1,0 +1,7 @@
+Exact second derivative = -0.8414709848
+
+h=0.2     approx=-0.8386698187 error=0.00280117 ratio=-
+h=0.1     approx=-0.8407699927 error=0.00070099 ratio=4.00
+h=0.05    approx=-0.8412956930 error=0.00017529 ratio=4.00
+h=0.025   approx=-0.8414271591 error=0.00004383 ratio=4.00
+h=0.0125  approx=-0.8414600282 error=0.00001096 ratio=4.00
