@@ -1,0 +1,16 @@
+
+Grid after step 1:
+1	1	1	1	1	
+0	0.1	0.1	0.1	0	
+0	0	0	0	0	
+0	0.1	0.1	0.1	0	
+1	1	1	1	1	
+Step 1 time=0.00625 top-middle=0.1 center=0
+
+Grid after step 2:
+1	1	1	1	1	
+0	0.17	0.18	0.17	0	
+0	0.02	0.02	0.02	0	
+0	0.17	0.18	0.17	0	
+1	1	1	1	1	
+Step 2 time=0.0125 top-middle=0.18 center=0.02

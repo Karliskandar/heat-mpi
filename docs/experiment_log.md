@@ -131,3 +131,39 @@
 **Conclusion:** Command-line case selection and configurable grid size are working correctly.
 
 **Status:** Passed.
+
+
+
+
+
+---
+
+## Experiment 005 — Configurable Stability Parameter and Time Steps
+
+**Date:** 2026-11-20
+
+**Objective:** Verify the command-line options `--r` and `--steps`, including stability validation.
+
+**Configuration:** Case 2, N = 4, α = 1, two time steps.
+
+| r | Δt | Final time | Center temperature | Result |
+|---|---|---|---|---|
+| 0.2 | 0.0125 | 0.025 | 0.08 | Passed |
+| 0.1 | 0.00625 | 0.0125 | 0.02 | Passed |
+| 0.4 | — | — | — | Correctly rejected |
+
+**Observations:**
+
+- Changing r changes the simulated time step.
+- Both stable simulations match the expected numerical results.
+- The program rejects r values above the stability limit of 0.25.
+- The number of time steps can now be specified from the command line.
+
+**Conclusion:** The serial solver correctly accepts and validates the new command-line parameters.
+
+**Saved outputs:**
+- `results/cli_r0.2_steps2.txt`
+- `results/cli_r0.1_steps2.txt`
+- `results/cli_invalid_r0.4.txt`
+
+**Status:** Passed.

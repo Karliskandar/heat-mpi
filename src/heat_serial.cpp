@@ -4,6 +4,8 @@
 #include <utility>
 #include <string>
 #include <exception>
+#include <cmath>
+
 
 
 int main(int argc, char* argv[]) {
@@ -13,6 +15,8 @@ int main(int argc, char* argv[]) {
     // Default simulation parameters
     int case_id = 1;
     int N = 4;
+    double r = 0.2;
+    int steps = 2;
 
     // Read command-line arguments in pairs
     for (int k = 1; k < argc; k += 2) {
@@ -53,6 +57,48 @@ int main(int argc, char* argv[]) {
                 return 1;
             }
         }
+
+        else if (option == "--r") {
+            try {
+                std::size_t used = 0;
+                double parsed_r = std::stod(value, &used);
+
+                if (used != value.size() ||
+                    !std::isfinite(parsed_r) ||
+                    parsed_r <= 0.0 ||
+                    parsed_r > 0.25) {
+
+                    std::cerr
+                        << "Error: r must satisfy 0 < r <= 0.25\n";
+                    return 1;
+                }
+
+                r = parsed_r;
+            }
+            catch (const std::exception&) {
+                std::cerr << "Error: invalid r value\n";
+                return 1;
+            }
+        }
+        else if (option == "--steps") {
+            try {
+                std::size_t used = 0;
+                int parsed_steps = std::stoi(value, &used);
+
+                if (used != value.size() || parsed_steps < 1) {
+                    std::cerr
+                        << "Error: steps must be a positive integer\n";
+                    return 1;
+                }
+
+                steps = parsed_steps;
+            }
+            catch (const std::exception&) {
+                std::cerr << "Error: invalid steps value\n";
+                return 1;
+            }
+        }
+
         else {
             std::cerr << "Error: unknown option "
                       << option << '\n';
@@ -66,7 +112,6 @@ int main(int argc, char* argv[]) {
 
     // Heat simulation parameters
     const double alpha = 1.0;
-    const double r = 0.2;
     const double h = 1.0 / N;
     const double dt = r * h * h / alpha;
 
@@ -110,7 +155,7 @@ int main(int argc, char* argv[]) {
 
 
     // Perform two simulation time steps
-    for (int step = 1; step <= 2; ++step) {
+    for (int step = 1; step <= steps; ++step) {
 
         // Update interior nodes only
         for (int j = 1; j < N; ++j) {
