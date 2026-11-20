@@ -54,3 +54,42 @@
 **Saved output:** `results/serial_case1_N4_r0.2_steps2.txt`
 
 **Status:** Passed.
+
+
+---
+
+## Experiment 003 — Serial Heat Solver, Case 2
+
+**Date:** 2026-11-20  
+**Reference:** Project specification, Part 1 — Case 2  
+**Source code:** `src/heat_serial.cpp`
+
+**Objective:** Verify the five-point heat diffusion scheme for a plate with hot top and bottom boundaries and cold left and right boundaries.
+
+**Configuration:**
+
+- Grid: N = 4 (5 × 5 nodes)
+- Thermal diffusivity: α = 1
+- Stability parameter: r = 0.2
+- Time step: Δt = 0.0125
+- Number of steps: 2
+- Top and bottom boundaries: 1 (including corners)
+- Left and right boundaries: 0 (excluding corners)
+- Initial interior temperature: 0
+
+**Compilation:**
+
+`g++ -std=c++17 -O2 -ffp-contract=off src/heat_serial.cpp -o build/heat_serial`
+
+**Results:**
+
+| Step | Simulated time | Top-middle | Center |
+|---|---|---|---|
+| 1 | 0.0125 | 0.2 | 0 |
+| 2 | 0.025 | 0.32 | 0.08 |
+
+**Conclusion:** The simulation matches the expected numerical results. Hot and cold boundary conditions remain fixed, and heat propagates from the top and bottom toward the interior.
+
+**Saved output:** `results/serial_case2_N4_r0.2_steps2.txt`
+
+**Status:** Passed.

@@ -24,15 +24,34 @@ int main() {
         return j * width + i;
     };
 
-    // Initialize all four boundaries to temperature 1
+    
+    // Select the heating configuration
+    const int case_id = 2;
+
+    // Initialize the boundary conditions
     for (int j = 0; j <= N; ++j) {
         for (int i = 0; i <= N; ++i) {
-            if (i == 0 || i == N || j == 0 || j == N) {
-                u[idx(i, j)] = 1.0;
-                u_new[idx(i, j)] = 1.0;
+
+            double temperature = 0.0;
+
+            if (case_id == 1) {
+                // All four edges hot
+                if (i == 0 || i == N || j == 0 || j == N) {
+                    temperature = 1.0;
+                }
             }
+            else if (case_id == 2) {
+                // Top and bottom hot, including corners
+                if (j == 0 || j == N) {
+                    temperature = 1.0;
+                }
+            }
+
+            u[idx(i, j)] = temperature;
+            u_new[idx(i, j)] = temperature;
         }
     }
+
 
     // Perform two simulation time steps
     for (int step = 1; step <= 2; ++step) {
