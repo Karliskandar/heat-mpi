@@ -212,5 +212,52 @@ int main(int argc, char* argv[]) {
                   << '\n';
     }
 
+
+    // Measure numerical error for Verification Case V
+    if (case_id == 3) {
+
+        double max_error = 0.0;
+        double sum_squared_error = 0.0;
+
+        // Final simulated time
+        double final_time = steps * dt;
+
+        // Compare numerical and exact values at every node
+        for (int j = 0; j <= N; ++j) {
+            for (int i = 0; i <= N; ++i) {
+
+                double x = static_cast<double>(i) / N;
+                double y = static_cast<double>(j) / N;
+
+                // Exact solution at the final time
+                double exact =
+                    std::sin(pi * x) *
+                    std::sin(pi * y) *
+                    std::exp(-2.0 * pi * pi * final_time);
+
+                // Difference between numerical and exact
+                double error = u[idx(i, j)] - exact;
+
+                // Update the maximum absolute error
+                double absolute_error = std::abs(error);
+
+                if (absolute_error > max_error) {
+                    max_error = absolute_error;
+                }
+
+                // Accumulate squared errors
+                sum_squared_error += error * error;
+            }
+        }
+
+        // Discrete L2 norm
+        double l2_error = std::sqrt(h * h * sum_squared_error);
+
+        std::cout << "Verification results:\n";
+        std::cout << "err_inf=" << max_error << '\n';
+        std::cout << "err_l2=" << l2_error << '\n';
+    }
+
+
     return 0;
 }

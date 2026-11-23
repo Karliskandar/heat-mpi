@@ -205,3 +205,46 @@
 **Saved output:** `results/verification_V_N4_steps1.txt`
 
 **Status:** Initial test passed; convergence study pending.
+
+
+
+---
+
+## Experiment 007 — Verification Error Norms
+
+**Date:** 2026-11-23  
+**Reference:** Numerical background, Chapter 7, Section 7.2.
+
+**Objective:** Implement and validate the maximum error and discrete L2 error measurements for Verification Case V.
+
+**Configuration:**
+
+- Case: V
+- Grid size: N = 4
+- Stability parameter: r = 0.2
+- Number of steps: 1
+- Final simulated time: 0.0125
+
+**Exact solution:**
+
+u(x,y,t) = sin(πx) sin(πy) exp(−2π²t)
+
+**Results:**
+
+| Error metric | Computed value |
+|---|---:|
+| Maximum error (infinity norm) | 0.0156583 |
+| Discrete L2 error | 0.00782915 |
+
+**Observations:**
+
+- The numerical error is calculated at every grid node.
+- The maximum error agrees with the manually verified center-node error.
+- The discrete L2 error is consistent with the expected weighted sum of squared errors.
+- Boundary temperatures remain fixed at zero.
+
+**Conclusion:** Error-norm calculations agree with the expected values. The implementation is ready for the grid-convergence study.
+
+**Saved output:** `results/verification_V_N4_errors.txt`
+
+**Status:** Passed.
