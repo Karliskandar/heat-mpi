@@ -37,6 +37,9 @@ int main(int argc, char* argv[]) {
             else if (value == "2") {
                 case_id = 2;
             }
+            else if (value == "V") {
+                case_id = 3;  //Iternal identifier for Case V
+            }
             else {
                 std::cerr << "Error: case must be 1 or 2\n";
                 return 1;
@@ -127,7 +130,7 @@ int main(int argc, char* argv[]) {
     };
 
     
-    
+    const double pi = std::acos(-1.0);
 
     // Initialize the boundary conditions
     for (int j = 0; j <= N; ++j) {
@@ -146,6 +149,17 @@ int main(int argc, char* argv[]) {
                 if (j == 0 || j == N) {
                     temperature = 1.0;
                 }
+            }
+            else if (case_id == 3) {
+                // Verification Case V:
+                // Zero on all boundaries, sine profile inside
+
+                if (i > 0 && i < N && j > 0 && j < N) {
+                    double x = static_cast<double>(i) / N;
+                    double y = static_cast<double>(j) / N;
+
+                    temperature = std::sin(pi * x) * std::sin(pi * y);
+                }           
             }
 
             u[idx(i, j)] = temperature;

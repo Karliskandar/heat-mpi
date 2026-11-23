@@ -167,3 +167,41 @@
 - `results/cli_invalid_r0.4.txt`
 
 **Status:** Passed.
+
+
+
+
+---
+
+## Experiment 006 — Initial Verification Case V
+
+**Date:** 2026-11-23  
+**Reference:** Project specification, Section 3; numerical background, Sections 1.8 and 7.2.
+
+**Objective:** Verify the initial implementation of Case V using an exact analytical solution.
+
+**Configuration:**
+
+- Case: V
+- Grid size: N = 4
+- Stability parameter: r = 0.2
+- Time steps: 1
+- Final simulated time: 0.0125
+- Boundary temperatures: 0 on all four edges
+- Initial condition: u(x,y,0) = sin(πx)sin(πy)
+
+**Results at the center:**
+
+| Measurement | Value |
+|---|---:|
+| Numerical temperature | 0.765685 |
+| Exact temperature | 0.781344 |
+| Absolute difference | 0.015658 |
+
+**Observations:** All boundary nodes remained at zero. The numerical temperatures were symmetric about both center lines, and the center temperature decreased as expected.
+
+**Conclusion:** The initial Case V simulation passes basic numerical and boundary checks. The remaining verification work is to calculate full-grid error norms and demonstrate convergence as N increases.
+
+**Saved output:** `results/verification_V_N4_steps1.txt`
+
+**Status:** Initial test passed; convergence study pending.
