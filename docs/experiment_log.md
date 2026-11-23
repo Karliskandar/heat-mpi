@@ -336,3 +336,49 @@ The binary file was generated successfully and decoded using Python's `struct` m
 **Output file:** `results/test_V_N4.bin`
 
 **Status:** Passed.
+
+
+
+
+## Experiment 010 — Serial Computation Timing
+
+**Date:** 2026-11-23
+
+**Objective:** Measure the serial solver's computation time while excluding initialization, terminal output, error calculations and binary file writing.
+
+**Implementation:**
+
+- Used `std::chrono::steady_clock`.
+- Started timing immediately before the time-stepping loop.
+- Stopped timing immediately after the loop.
+- Moved diagnostic printing outside the timed section.
+- Preserved the existing five-point stencil.
+
+**Initial test results:**
+
+| Test | Configuration | Measured computation time |
+|---|---|---|
+| Small grid | Case V, N=4, r=0.2, steps=1 | 3.67e-07 seconds |
+| Larger grid | Case V, N=128, r=0.2, steps=4096 | 0.133002 seconds |
+
+**Correctness checks:**
+
+- The N=4 binary output was compared against the previous reference file using `cmp`.
+- Comparison exit code: 0 (bit-for-bit identical).
+- N=128 maximum error: 2.58542e-05.
+- N=128 L2 error: 1.29271e-05.
+- Numerical results remained unchanged.
+
+**Observations:**
+
+Very small workloads produce timing measurements that are sensitive to overhead and system fluctuations. Larger workloads provide more useful timing measurements.
+
+**Conclusion:** Computation timing has been implemented successfully without altering the numerical results. Repeated performance benchmarking remains to be performed.
+
+**Saved outputs:**
+- `results/timing_V_N4.txt`
+- `results/timing_V_N128.txt`
+- `results/timing_binary_cmp.txt`
+- `results/test_V_N4_timed.bin`
+
+**Status:** Passed.

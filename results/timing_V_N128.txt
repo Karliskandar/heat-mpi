@@ -1,0 +1,5 @@
+Step 4096 time=0.05 top-middle=0.00914607 center=0.372682
+t_comp=0.139758
+Verification results:
+err_inf=2.58542e-05
+err_l2=1.29271e-05

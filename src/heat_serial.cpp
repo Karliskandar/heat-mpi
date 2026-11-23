@@ -8,6 +8,7 @@
 #include <fstream>  //Write files
 #include <cstdint>  // Fixed-size integer types
 #include <limits>  //Verify double format
+#include <chrono>
 
 
 
@@ -186,6 +187,8 @@ int main(int argc, char* argv[]) {
     }
 
 
+    const auto start_time = std::chrono::steady_clock::now();
+
     // Perform two simulation time steps
     for (int step = 1; step <= steps; ++step) {
 
@@ -210,26 +213,33 @@ int main(int argc, char* argv[]) {
         u.swap(u_new);
 
         // Print the complete grid only for small N
-        if (N <= 8) {
+    }
+    
+    const auto end_time = std::chrono::steady_clock::now();
+    
+    const double t_comp = std::chrono::duration<double>(end_time - start_time).count();
+    
+    if (N <= 8) {
 
-            std::cout << "\nGrid after step " << step << ":\n";
+        std::cout << "\nGrid after final step:\n";
 
-            for (int j = N; j >= 0; --j) {
-                for (int i = 0; i <= N; ++i) {
-                    std::cout << u[idx(i, j)] << "\t";
-                }
-                std::cout << "\n";
+        for (int j = N; j >= 0; --j) {
+            for (int i = 0; i <= N; ++i) {
+                std::cout << u[idx(i, j)] << "\t";
             }
+            std::cout << "\n";
         }
-
-        // Always print a short summary
-        std::cout << "Step " << step
-                  << " time=" << step * dt
-                  << " top-middle=" << u[idx(N / 2, N - 1)]
-                  << " center=" << u[idx(N / 2, N / 2)]
-                  << '\n';
     }
 
+    // Always print a short summary
+    std::cout << "Step " << steps
+              << " time=" << steps * dt
+              << " top-middle=" << u[idx(N / 2, N - 1)]
+              << " center=" << u[idx(N / 2, N / 2)]
+              << '\n';
+
+    std::cout<< "t_comp=" << t_comp << '\n';
+    
 
     // Measure numerical error for Verification Case V
     if (case_id == 3) {
