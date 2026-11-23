@@ -426,3 +426,42 @@ Very small workloads produce timing measurements that are sensitive to overhead 
 - `results/test_V_N4_summary.bin`
 
 **Status:** Passed.
+
+## Experiment 012 — CMake Build Verification
+
+**Date:** 2026-11-24
+
+**Objective:** Configure and validate a reproducible CMake build for the serial heat solver.
+
+**Build configuration:**
+- C++17
+- Optimization flag: `-O2`
+- Floating-point flag: `-ffp-contract=off`
+- Executable: `build/heat_serial`
+
+**Build commands:**
+
+```bash
+cmake -S . -B build
+cmake --build build -j2
+```
+
+**Verification configuration:**
+- Case V
+- N = 4
+- r = 0.2
+- Steps = 1
+
+**Results:**
+- Compilation successful.
+- Infinity error: 0.0156583055982
+- Discrete L2 error: 0.0078291527991
+- Binary comparison with original reference: exit code 0.
+
+**Conclusion:** The CMake-built serial solver produces the same verified binary results as the manually compiled version for the tested configuration.
+
+**Generated files:**
+- `results/cmake_V_N4.txt`
+- `results/test_V_N4_cmake.bin`
+
+**Status:** Passed.
