@@ -1,0 +1,4 @@
+Step 1024 time=0.05 top-middle=0.0182828 center=0.372604
+Verification results:
+err_inf=0.000103442
+err_l2=5.17212e-05

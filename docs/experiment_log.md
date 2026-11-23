@@ -248,3 +248,45 @@ u(x,y,t) = sin(πx) sin(πy) exp(−2π²t)
 **Saved output:** `results/verification_V_N4_errors.txt`
 
 **Status:** Passed.
+
+
+
+## Experiment 008 — Case V Convergence Study
+
+**Date:** 2026-11-23
+
+**Reference:** Numerical Methods for the Heat Equation, Task 7.2.
+
+**Objective:** Verify second-order convergence of the serial 2D heat solver.
+
+**Configuration:**
+- Case: V
+- Stability parameter: r = 0.2
+- Final simulated time: T = 0.05
+- Grid sizes: N = 16, 32, 64, 128, 256
+
+**Results:**
+
+| N | h | Steps | Infinity error | L2 error | Observed order |
+|---|---|---|---|---|---|
+| 16 | 0.0625 | 64 | 0.00166337 | 0.000831685 | — |
+| 32 | 0.03125 | 256 | 0.000414182 | 0.000207091 | 2.0058 |
+| 64 | 0.015625 | 1024 | 0.000103442 | 0.0000517212 | 2.0014 |
+| 128 | 0.0078125 | 4096 | 0.0000258542 | 0.0000129271 | 2.0004 |
+| 256 | 0.00390625 | 16384 | 0.00000646314 | 0.00000323157 | 2.0001 |
+
+**Observations:**
+- All simulations reached the same final physical time.
+- Doubling N reduced the numerical errors by approximately a factor of four.
+- The observed convergence order approaches 2 as the grid is refined.
+- The convergence results are consistent with the theoretical second-order accuracy of the numerical method.
+
+**Conclusion:** The serial heat solver passes the required Case V convergence study.
+
+**Generated artifacts:**
+- `results/convergence_V_N16.txt` through `results/convergence_V_N256.txt`
+- `results/convergence_V_table.csv`
+- `results/convergence_V_loglog.png`
+- `scripts/plot_convergence.py`
+
+**Status:** Passed.
