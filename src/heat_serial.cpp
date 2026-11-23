@@ -5,6 +5,9 @@
 #include <string>
 #include <exception>
 #include <cmath>
+#include <fstream>  //Write files
+#include <cstdint>  // Fixed-size integer types
+#include <limits>  //Verify double format
 
 
 
@@ -17,6 +20,10 @@ int main(int argc, char* argv[]) {
     int N = 4;
     double r = 0.2;
     int steps = 2;
+
+
+    std::string out_path;
+   
 
     // Read command-line arguments in pairs
     for (int k = 1; k < argc; k += 2) {
@@ -101,6 +108,17 @@ int main(int argc, char* argv[]) {
                 return 1;
             }
         }
+
+        else if (option == "--out") {
+
+            if (value.empty()) {
+                std::cerr << "Error: output filename cannot be empty\n";
+                return 1;
+            }
+
+            out_path = value;
+        }
+
 
         else {
             std::cerr << "Error: unknown option "
@@ -257,6 +275,48 @@ int main(int argc, char* argv[]) {
         std::cout << "err_inf=" << max_error << '\n';
         std::cout << "err_l2=" << l2_error << '\n';
     }
+
+
+    // Save the final temperature field if --out was provided
+    if (!out_path.empty()) {
+
+        // Project requires 8-byte IEEE-754 doubles
+        // stored in little-endian order.
+        const std::uint16_t endian_probe = 1;
+
+        if (*reinterpret_cast<const unsigned char*>(&endian_probe) != 1 ||
+            sizeof(double) != 8 ||
+            !std::numeric_limits<double>::is_iec559) {
+
+            std::cerr << "Error: unsupported binary data format\n";
+            return 1;
+        }
+
+        // Open the requested file in binary mode
+        std::ofstream file(out_path, std::ios::binary);
+
+        if (!file) {
+            std::cerr << "Error: cannot open output file: "
+                    << out_path << '\n';
+            return 1;
+        }
+
+        // Write all doubles in row-major order
+        file.write(
+            reinterpret_cast<const char*>(u.data()),
+            static_cast<std::streamsize>(u.size() * sizeof(double))
+        );
+
+        file.close();
+
+        if (!file) {
+            std::cerr << "Error: failed to write output file\n";
+            return 1;
+        }
+
+        std::cout << "Output saved: " << out_path << '\n';
+    }
+
 
 
     return 0;

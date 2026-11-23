@@ -290,3 +290,49 @@ u(x,y,t) = sin(πx) sin(πy) exp(−2π²t)
 - `scripts/plot_convergence.py`
 
 **Status:** Passed.
+
+
+
+
+
+## Experiment 009 — Binary Matrix Output
+
+**Date:** 2026-11-23
+
+**Objective:** Implement and validate binary output of the final temperature matrix.
+
+**Configuration:**
+- Case: V
+- Grid size: N = 4
+- Stability parameter: r = 0.2
+- Steps: 1
+- Final time: 0.0125
+
+**Output format:**
+- Raw binary
+- IEEE-754 double precision
+- Little-endian
+- Row-major layout
+- All boundary nodes included
+- No header
+
+**Results:**
+
+| Measurement | Result |
+|---|---|
+| Expected file size | 200 bytes |
+| Actual file size | 200 bytes |
+| Number of values | 25 |
+| Center temperature | 0.765685424949238 |
+| Bottom-left boundary | 0.0 |
+| Top-right boundary | 0.0 |
+
+**Observations:**
+
+The binary file was generated successfully and decoded using Python's `struct` module. The size and inspected values match the expected serial solution.
+
+**Conclusion:** The serial solver supports the required binary output format. Full-field bitwise comparisons with MPI implementations remain pending.
+
+**Output file:** `results/test_V_N4.bin`
+
+**Status:** Passed.
