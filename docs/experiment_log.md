@@ -382,3 +382,47 @@ Very small workloads produce timing measurements that are sensitive to overhead 
 - `results/test_V_N4_timed.bin`
 
 **Status:** Passed.
+
+
+
+
+## Experiment 011 — Machine-Readable Summary and CLI Validation
+
+**Date:** 2026-11-23
+
+**Objective:** Implement the final serial command-line interface and a single machine-readable summary line.
+
+**Changes:**
+- Added `--decomp serial`.
+- Rejected unsupported decompositions.
+- Removed intermediate grid and diagnostic printing.
+- Implemented a single `key=value` summary line.
+- Included execution timing and verification errors in the summary.
+
+**Tests:**
+
+| Test | Result |
+|---|---|
+| C++ compilation | Passed |
+| Single-line output | Passed (1 line) |
+| Case V error calculations | Passed |
+| Binary output comparison | Passed (exit code 0) |
+| Default serial decomposition | Passed |
+| Unsupported `--decomp strips` | Correctly rejected |
+
+**Verification results for Case V, N=4, r=0.2, steps=1:**
+
+- Maximum error: 0.0156583055982
+- Discrete L2 error: 0.0078291527991
+- Binary output matched the previously verified reference.
+
+**Observations:** The program now produces consistent, machine-readable output suitable for automatic benchmarking. Numerical calculations remained unchanged.
+
+**Conclusion:** The serial solver's command-line interface and summary output are functioning correctly.
+
+**Saved outputs:**
+- `results/summary_V_N4.txt`
+- `results/summary_case2_N8.txt`
+- `results/test_V_N4_summary.bin`
+
+**Status:** Passed.

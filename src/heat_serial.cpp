@@ -9,6 +9,7 @@
 #include <cstdint>  // Fixed-size integer types
 #include <limits>  //Verify double format
 #include <chrono>
+#include <iomanip>
 
 
 
@@ -24,6 +25,7 @@ int main(int argc, char* argv[]) {
 
 
     std::string out_path;
+    std::string decomp = "serial";
    
 
     // Read command-line arguments in pairs
@@ -119,6 +121,18 @@ int main(int argc, char* argv[]) {
 
             out_path = value;
         }
+
+        else if (option == "--decomp") {
+
+            if (value != "serial") {
+                std::cerr
+                    << "Error: heat_serial supports only --decomp serial\n";
+                return 1;
+            }
+
+            decomp = value;
+        }
+
 
 
         else {
@@ -219,32 +233,17 @@ int main(int argc, char* argv[]) {
     
     const double t_comp = std::chrono::duration<double>(end_time - start_time).count();
     
-    if (N <= 8) {
-
-        std::cout << "\nGrid after final step:\n";
-
-        for (int j = N; j >= 0; --j) {
-            for (int i = 0; i <= N; ++i) {
-                std::cout << u[idx(i, j)] << "\t";
-            }
-            std::cout << "\n";
-        }
-    }
+    
 
     // Always print a short summary
-    std::cout << "Step " << steps
-              << " time=" << steps * dt
-              << " top-middle=" << u[idx(N / 2, N - 1)]
-              << " center=" << u[idx(N / 2, N / 2)]
-              << '\n';
-
-    std::cout<< "t_comp=" << t_comp << '\n';
     
+    
+    double max_error = 0.0;
+    double l2_error = 0.0;
 
     // Measure numerical error for Verification Case V
     if (case_id == 3) {
 
-        double max_error = 0.0;
         double sum_squared_error = 0.0;
 
         // Final simulated time
@@ -279,11 +278,8 @@ int main(int argc, char* argv[]) {
         }
 
         // Discrete L2 norm
-        double l2_error = std::sqrt(h * h * sum_squared_error);
+        l2_error = std::sqrt(h * h * sum_squared_error);
 
-        std::cout << "Verification results:\n";
-        std::cout << "err_inf=" << max_error << '\n';
-        std::cout << "err_l2=" << l2_error << '\n';
     }
 
 
@@ -324,10 +320,27 @@ int main(int argc, char* argv[]) {
             return 1;
         }
 
-        std::cout << "Output saved: " << out_path << '\n';
+        
     }
 
+    // Print one machine-readable summary line
+    std::cout << std::setprecision(12)
+            << "decomp=" << decomp
+            << " P=1"
+            << " case=" << (case_id == 3 ? "V" : (case_id == 1 ? "1" : "2"))
+            << " N=" << N
+            << " r=" << r
+            << " steps=" << steps
+            << " t_final=" << steps * dt
+            << " t_comp=" << t_comp
+            << " t_comm=0";
 
+    if (case_id == 3) {
+        std::cout << " err_inf=" << max_error
+                << " err_l2=" << l2_error;
+    }
+
+    std::cout << '\n';
 
     return 0;
 }
