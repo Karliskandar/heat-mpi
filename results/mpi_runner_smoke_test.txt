@@ -1,0 +1,8 @@
+PASS case=1 N=8 P=1 decomp=serial
+PASS case=1 N=9 P=1 decomp=serial
+PASS case=2 N=8 P=1 decomp=serial
+PASS case=2 N=9 P=1 decomp=serial
+PASS case=V N=8 P=1 decomp=serial
+PASS case=V N=9 P=1 decomp=serial
+
+Correctness tests: 6/6 passed

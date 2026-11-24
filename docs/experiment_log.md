@@ -611,3 +611,44 @@ The checker correctly rejected the different result.
 The binary comparison tool successfully identifies matching and mismatching simulation outputs. It is ready for initial use in validating future MPI strip and block implementations against the serial reference.
 
 **Status:** Passed.
+
+
+
+
+
+
+## Experiment 016 — Automated Correctness Test Runner
+
+**Date:** 2026-11-24
+
+**Objective:** Automate the execution and binary comparison of the serial reference solver and future MPI implementations.
+
+**Implementation:**
+
+Created `scripts/run_mpi_tests.py`.
+
+The script supports configurable simulation cases, grid sizes, process counts, time steps and candidate executable commands.
+
+It automatically runs the reference solver, executes the candidate and calls `scripts/compare_mpi.py` to check bit-for-bit equality.
+
+**Test configuration:**
+
+- Cases: 1, 2, V
+- Grid sizes: N = 8, 9
+- Stability parameter: r = 0.2
+- Time steps: 10
+- Process count: P = 1
+- Candidate: serial solver
+- Total comparisons: 6
+
+**Results:**
+
+All six test configurations passed.
+
+**Conclusion:**
+
+The automated runner correctly executed multiple configurations and verified identical binary outputs.
+
+This was a serial-versus-serial smoke test. Actual MPI correctness testing remains pending until the strip and block implementations are integrated.
+
+**Status:** Passed — automation smoke test.
