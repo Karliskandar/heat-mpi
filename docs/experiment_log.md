@@ -521,3 +521,43 @@ The experimental results confirm the stability restriction r ≤ 0.25. The inten
 - `results/stability_comparison.png`
 
 **Status:** Passed.
+
+
+
+## Experiment 014 — Automated Serial Regression Testing
+
+**Date:** 2026-11-24
+
+**Objective:** Create automated tests to detect numerical or interface regressions before MPI integration.
+
+**Implementation:**
+
+Created `scripts/test_serial.py` using Python, NumPy and subprocess.
+
+The script automatically executes the C++ serial solver and validates its outputs.
+
+**Tests performed:**
+
+| Test | Result |
+|---|---|
+| Case 1 boundary conditions, symmetry and range | Passed |
+| Case 2 boundary conditions, symmetry and range | Passed |
+| Case V boundary conditions, symmetry and range | Passed |
+| Binary reference comparison | Passed |
+| Unstable parameter rejection | Passed |
+
+All three simulation cases also passed binary file-size and single-line summary checks.
+
+**Observations:**
+
+The test suite verified the expected boundary conditions and symmetric temperature distributions. The binary output for Case V, N=4, r=0.2 and one step was bit-for-bit identical to the previously saved reference.
+
+**Conclusion:**
+
+The serial solver passes the implemented regression tests and provides a validated baseline for future MPI correctness comparisons.
+
+**Files:**
+- `scripts/test_serial.py`
+- `results/serial_regression_tests.txt`
+
+**Status:** Passed.
