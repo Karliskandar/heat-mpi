@@ -18,3 +18,15 @@ target_compile_options(heat_serial PRIVATE
     -O2
     -ffp-contract=off
 )
+
+
+# Separate experiment for Task 6.7
+# Deliberately tests a time step above the stability limit.
+add_executable(heat_stability_demo
+    src/heat_stability_demo.cpp
+)
+
+target_compile_options(heat_stability_demo PRIVATE
+    -O2
+    -ffp-contract=off
+)

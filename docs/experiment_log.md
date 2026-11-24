@@ -465,3 +465,59 @@ cmake --build build -j2
 - `results/test_V_N4_cmake.bin`
 
 **Status:** Passed.
+
+
+
+## Experiment 013 — Task 6.7: Numerical Instability
+
+**Date:** 2026-11-24
+
+**Objective:** Demonstrate the instability of the explicit 2D heat scheme when the stability limit is exceeded by 5%.
+
+**Configuration:**
+
+- Grid: N = 64
+- Number of time steps: 300
+- Stable parameter: r = 0.25
+- Unstable parameter: r = 0.2625
+- Initial condition: sin(πx)sin(πy), with a checkerboard perturbation of amplitude 10⁻⁶
+- Boundary conditions: zero on all four edges
+
+**Results:**
+
+| Measurement | Stable | Unstable |
+|---|---:|---:|
+| Maximum absolute temperature, step 0 | 1 | 1 |
+| Maximum absolute temperature, step 150 | 0.834611 | 2.44383 |
+| Maximum absolute temperature, step 200 | 0.785800 | 189.886 |
+| Maximum absolute temperature, step 300 | 0.696575 | 2,539,130 |
+
+**Observations:**
+
+The stable solution remained bounded and smooth throughout the experiment.
+
+In the unstable simulation, the checkerboard perturbation grew rapidly. The final temperature field exhibited alternating positive and negative values, with magnitudes exceeding 2.5 million.
+
+The instability became clearly visible around steps 100–125 and developed most strongly in the interior of the plate.
+
+**Theoretical explanation:**
+
+For the highest-frequency modes, the amplification factor is approximately G = 1 − 8r. At r = 0.2625, G ≈ −1.1. Its magnitude exceeds one, causing oscillatory errors to grow rather than decay.
+
+The experiment compares equal step counts, not equal physical times.
+
+**Safety verification:**
+
+The normal `heat_serial` executable rejected r = 0.2625 with exit code 1.
+
+**Conclusion:**
+
+The experimental results confirm the stability restriction r ≤ 0.25. The intentionally unstable simulation demonstrates growing checkerboard oscillations consistent with the theoretical amplification factor.
+
+**Generated figures:**
+
+- `results/stability_stable_heatmap.png`
+- `results/stability_unstable_heatmap.png`
+- `results/stability_comparison.png`
+
+**Status:** Passed.
