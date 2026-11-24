@@ -561,3 +561,53 @@ The serial solver passes the implemented regression tests and provides a validat
 - `results/serial_regression_tests.txt`
 
 **Status:** Passed.
+
+
+
+
+## Experiment 015 — Serial vs MPI Binary Correctness Checker
+
+**Date:** 2026-11-24
+
+**Objective:** Develop and validate a binary comparison tool for future MPI correctness testing.
+
+**Implementation:**
+
+Created `scripts/compare_mpi.py` to compare a candidate binary temperature matrix against the serial reference.
+
+The checker validates file existence, expected binary size, finite values and bit-for-bit equality. When files differ, it reports the first mismatching grid position and maximum absolute difference.
+
+**Test configuration:**
+
+- Case: 2
+- N = 8
+- r = 0.2
+- Reference: 10 time steps
+- Grid: 9 × 9 nodes
+
+**Test 1 — Identical simulations:**
+
+Two independent serial runs with identical settings produced bit-for-bit identical binary files.
+
+Result: PASS, exit code 0.
+
+**Test 2 — Deliberately different simulations:**
+
+Compared the 10-step reference against an 11-step simulation.
+
+Results:
+- 81 values compared.
+- 49 differing values.
+- First mismatch: (i=1, j=1).
+- Reference value: 0.43175884799999997.
+- Candidate value: 0.43734714367999999.
+- Maximum absolute difference: 0.021472645119999995.
+- Exit code: 1.
+
+The checker correctly rejected the different result.
+
+**Conclusion:**
+
+The binary comparison tool successfully identifies matching and mismatching simulation outputs. It is ready for initial use in validating future MPI strip and block implementations against the serial reference.
+
+**Status:** Passed.
