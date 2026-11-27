@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 
 # Our project folders
 root = Path(__file__).resolve().parents[1]
-results = root / "results"
+results = root / "results" / "serial"
 
 N = 64
 width = N + 1

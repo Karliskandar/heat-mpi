@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 
 # Locate the repository regardless of the working directory
 root = Path(__file__).resolve().parents[1]
-results = root / "results"
+results = root / "results" / "serial"
 
 grid_sizes = [16, 32, 64, 128, 256]
 rows = []

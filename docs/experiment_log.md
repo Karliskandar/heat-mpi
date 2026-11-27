@@ -16,7 +16,7 @@
 
 **Conclusion:** The experiment confirms the expected second-order convergence.
 
-**Saved output:** `results/task3_2_second_derivative.txt`
+**Saved output:** `results/background_tasks/task3_2_second_derivative.txt`
 
 ---
 
@@ -51,7 +51,7 @@
 
 **Conclusion:** The numerical results agree with our manual calculations, and the hot boundary conditions remain fixed.
 
-**Saved output:** `results/serial_case1_N4_r0.2_steps2.txt`
+**Saved output:** `results/serial/serial_case1_N4_r0.2_steps2.txt`
 
 **Status:** Passed.
 
@@ -90,7 +90,7 @@
 
 **Conclusion:** The simulation matches the expected numerical results. Hot and cold boundary conditions remain fixed, and heat propagates from the top and bottom toward the interior.
 
-**Saved output:** `results/serial_case2_N4_r0.2_steps2.txt`
+**Saved output:** `results/serial/serial_case2_N4_r0.2_steps2.txt`
 
 **Status:** Passed.
 
@@ -124,9 +124,9 @@
 - The simulation produces the expected results for all three configurations.
 
 **Saved outputs:**
-- `results/cli_case1_N4.txt`
-- `results/cli_case2_N8.txt`
-- `results/cli_case1_N16.txt`
+- `results/serial/cli_case1_N4.txt`
+- `results/serial/cli_case2_N8.txt`
+- `results/serial/cli_case1_N16.txt`
 
 **Conclusion:** Command-line case selection and configurable grid size are working correctly.
 
@@ -162,9 +162,9 @@
 **Conclusion:** The serial solver correctly accepts and validates the new command-line parameters.
 
 **Saved outputs:**
-- `results/cli_r0.2_steps2.txt`
-- `results/cli_r0.1_steps2.txt`
-- `results/cli_invalid_r0.4.txt`
+- `results/serial/cli_r0.2_steps2.txt`
+- `results/serial/cli_r0.1_steps2.txt`
+- `results/serial/cli_invalid_r0.4.txt`
 
 **Status:** Passed.
 
@@ -202,7 +202,7 @@
 
 **Conclusion:** The initial Case V simulation passes basic numerical and boundary checks. The remaining verification work is to calculate full-grid error norms and demonstrate convergence as N increases.
 
-**Saved output:** `results/verification_V_N4_steps1.txt`
+**Saved output:** `results/serial/verification_V_N4_steps1.txt`
 
 **Status:** Initial test passed; convergence study pending.
 
@@ -245,7 +245,7 @@ u(x,y,t) = sin(πx) sin(πy) exp(−2π²t)
 
 **Conclusion:** Error-norm calculations agree with the expected values. The implementation is ready for the grid-convergence study.
 
-**Saved output:** `results/verification_V_N4_errors.txt`
+**Saved output:** `results/serial/verification_V_N4_errors.txt`
 
 **Status:** Passed.
 
@@ -284,9 +284,9 @@ u(x,y,t) = sin(πx) sin(πy) exp(−2π²t)
 **Conclusion:** The serial heat solver passes the required Case V convergence study.
 
 **Generated artifacts:**
-- `results/convergence_V_N16.txt` through `results/convergence_V_N256.txt`
-- `results/convergence_V_table.csv`
-- `results/convergence_V_loglog.png`
+- `results/serial/convergence_V_N16.txt` through `results/serial/convergence_V_N256.txt`
+- `results/serial/convergence_V_table.csv`
+- `results/serial/convergence_V_loglog.png`
 - `scripts/plot_convergence.py`
 
 **Status:** Passed.
@@ -333,7 +333,7 @@ The binary file was generated successfully and decoded using Python's `struct` m
 
 **Conclusion:** The serial solver supports the required binary output format. Full-field bitwise comparisons with MPI implementations remain pending.
 
-**Output file:** `results/test_V_N4.bin`
+**Output file:** `results/serial/test_V_N4.bin`
 
 **Status:** Passed.
 
@@ -376,10 +376,10 @@ Very small workloads produce timing measurements that are sensitive to overhead 
 **Conclusion:** Computation timing has been implemented successfully without altering the numerical results. Repeated performance benchmarking remains to be performed.
 
 **Saved outputs:**
-- `results/timing_V_N4.txt`
-- `results/timing_V_N128.txt`
-- `results/timing_binary_cmp.txt`
-- `results/test_V_N4_timed.bin`
+- `results/serial/timing_V_N4.txt`
+- `results/serial/timing_V_N128.txt`
+- `results/serial/timing_binary_cmp.txt`
+- `results/serial/test_V_N4_timed.bin`
 
 **Status:** Passed.
 
@@ -421,9 +421,9 @@ Very small workloads produce timing measurements that are sensitive to overhead 
 **Conclusion:** The serial solver's command-line interface and summary output are functioning correctly.
 
 **Saved outputs:**
-- `results/summary_V_N4.txt`
-- `results/summary_case2_N8.txt`
-- `results/test_V_N4_summary.bin`
+- `results/serial/summary_V_N4.txt`
+- `results/serial/summary_case2_N8.txt`
+- `results/serial/test_V_N4_summary.bin`
 
 **Status:** Passed.
 
@@ -461,8 +461,8 @@ cmake --build build -j2
 **Conclusion:** The CMake-built serial solver produces the same verified binary results as the manually compiled version for the tested configuration.
 
 **Generated files:**
-- `results/cmake_V_N4.txt`
-- `results/test_V_N4_cmake.bin`
+- `results/serial/cmake_V_N4.txt`
+- `results/serial/test_V_N4_cmake.bin`
 
 **Status:** Passed.
 
@@ -516,9 +516,9 @@ The experimental results confirm the stability restriction r ≤ 0.25. The inten
 
 **Generated figures:**
 
-- `results/stability_stable_heatmap.png`
-- `results/stability_unstable_heatmap.png`
-- `results/stability_comparison.png`
+- `results/serial/stability_stable_heatmap.png`
+- `results/serial/stability_unstable_heatmap.png`
+- `results/serial/stability_comparison.png`
 
 **Status:** Passed.
 
@@ -558,7 +558,7 @@ The serial solver passes the implemented regression tests and provides a validat
 
 **Files:**
 - `scripts/test_serial.py`
-- `results/serial_regression_tests.txt`
+- `results/serial/serial_regression_tests.txt`
 
 **Status:** Passed.
 
@@ -675,7 +675,7 @@ Result:
 - heat-lea: 1 process
 
 Status: PASS
-Evidence: results/mpi_three_vm_launch.txt
+Evidence: results/cluster/mpi_three_vm_launch.txt
 
 ### Test B — Full cluster allocation
 
@@ -688,7 +688,7 @@ Result:
 - heat-lea: 8 processes
 
 Status: PASS
-Evidence: results/mpi_14_process_launch.txt
+Evidence: results/cluster/mpi_14_process_launch.txt
 
 ### Conclusion
 

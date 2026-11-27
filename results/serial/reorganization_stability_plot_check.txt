@@ -1,0 +1,6 @@
+stable: min=0, max=0.696575
+Saved: /home/mpi/heat-mpi/results/serial/stability_stable_heatmap.png
+unstable: min=-2.53805e+06, max=2.53913e+06
+Saved: /home/mpi/heat-mpi/results/serial/stability_unstable_heatmap.png
+Saved: /home/mpi/heat-mpi/results/serial/stability_comparison.png
+exit_code=0

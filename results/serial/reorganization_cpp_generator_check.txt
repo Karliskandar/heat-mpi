@@ -1,0 +1,27 @@
+stable step=0 max_abs=1
+stable step=25 max_abs=0.970317
+stable step=50 max_abs=0.941517
+stable step=75 max_abs=0.913569
+stable step=100 max_abs=0.886454
+stable step=125 max_abs=0.86014
+stable step=150 max_abs=0.834611
+stable step=175 max_abs=0.809836
+stable step=200 max_abs=0.7858
+stable step=225 max_abs=0.762474
+stable step=250 max_abs=0.739844
+stable step=275 max_abs=0.717882
+stable step=300 max_abs=0.696575
+unstable step=0 max_abs=1
+unstable step=25 max_abs=0.968845
+unstable step=50 max_abs=0.938799
+unstable step=75 max_abs=0.909624
+unstable step=100 max_abs=0.894904
+unstable step=125 max_abs=1.00194
+unstable step=150 max_abs=2.44383
+unstable step=175 max_abs=18.2946
+unstable step=200 max_abs=189.886
+unstable step=225 max_abs=2041.42
+unstable step=250 max_abs=21992.5
+unstable step=275 max_abs=236522
+unstable step=300 max_abs=2.53913e+06
+exit_code=0

@@ -1,0 +1,8 @@
+PASS: Case 1 boundaries, symmetry, range, binary output
+PASS: Case 2 boundaries, symmetry, range, binary output
+PASS: Case V boundaries, symmetry, range, binary output
+PASS: Exact binary reference comparison
+PASS: Unstable input rejected
+
+All serial regression tests passed.
+test_exit_code=0
