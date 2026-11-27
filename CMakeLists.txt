@@ -30,3 +30,15 @@ target_compile_options(heat_stability_demo PRIVATE
     -O2
     -ffp-contract=off
 )
+
+# Member 2: keep the serial-only build available on machines without MPI.
+find_package(MPI QUIET COMPONENTS CXX)
+if(MPI_CXX_FOUND)
+    foreach(target heat_strips hello_mpi mpi_pingpong)
+        add_executable(${target} src/${target}.cpp)
+        target_link_libraries(${target} PRIVATE MPI::MPI_CXX)
+        target_compile_options(${target} PRIVATE -O2 -ffp-contract=off)
+    endforeach()
+else()
+    message(STATUS "MPI not found: install openmpi-bin and libopenmpi-dev for Member 2 targets")
+endif()

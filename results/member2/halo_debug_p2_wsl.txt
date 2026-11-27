@@ -1,0 +1,14 @@
+rank=0 first=1 rows=4 before first update (after halo exchange)
+ghost global_j=0: 1 1 1 1 1 1 1 1 1
+owned global_j=1: 0 0 0 0 0 0 0 0 0
+owned global_j=2: 0 0 0 0 0 0 0 0 0
+owned global_j=3: 0 0 0 0 0 0 0 0 0
+owned global_j=4: 0 0 0 0 0 0 0 0 0
+ghost global_j=5: 0 0 0 0 0 0 0 0 0
+rank=1 first=5 rows=3 before first update (after halo exchange)
+ghost global_j=4: 0 0 0 0 0 0 0 0 0
+owned global_j=5: 0 0 0 0 0 0 0 0 0
+owned global_j=6: 0 0 0 0 0 0 0 0 0
+owned global_j=7: 0 0 0 0 0 0 0 0 0
+ghost global_j=8: 1 1 1 1 1 1 1 1 1
+decomp=strips P=2 case=2 N=8 r=0.2 steps=1 t_final=0.003125 t_total=0.000156523 t_comp=9e-08 t_comm=5.627e-06

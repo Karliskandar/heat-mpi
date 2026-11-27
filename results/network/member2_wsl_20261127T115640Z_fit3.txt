@@ -1,0 +1,1 @@
+ts_us=0.229457 tw_s_per_byte=7.35524e-11 bandwidth_MB_s=13595.7 large_fit_intercept_us=-82.6263

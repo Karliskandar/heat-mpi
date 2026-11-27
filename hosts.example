@@ -1,0 +1,4 @@
+# Replace placeholders and slot counts with actual team VM details.
+heat-member2 slots=8
+heat-karl slots=2
+heat-mac slots=2

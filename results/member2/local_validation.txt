@@ -1,0 +1,9 @@
+Local assistant environment, 2026-11-27; no MPI runtime available.
+PASS: Case 1 boundaries, symmetry, range, binary output
+PASS: Case 2 boundaries, symmetry, range, binary output
+PASS: Case V boundaries, symmetry, range, binary output
+PASS: Exact binary reference comparison
+PASS: Unstable input rejected
+
+All serial regression tests passed.
+PASS: 102 MPI-free strip emulation cases bit-for-bit identical to serial (not MPI execution).
