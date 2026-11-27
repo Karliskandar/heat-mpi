@@ -1,0 +1,15 @@
+# command: tailscale ping -c 10 heat-lea
+# host: heat-lynn  date: 2026-11-27T19:10:13+00:00  commit: 78694de
+# ---
+pong from heat-lea (100.121.135.101) via DERP(par) in 108ms
+pong from heat-lea (100.121.135.101) via DERP(par) in 109ms
+pong from heat-lea (100.121.135.101) via DERP(par) in 105ms
+pong from heat-lea (100.121.135.101) via DERP(par) in 106ms
+pong from heat-lea (100.121.135.101) via DERP(par) in 133ms
+pong from heat-lea (100.121.135.101) via DERP(par) in 143ms
+pong from heat-lea (100.121.135.101) via DERP(par) in 108ms
+pong from heat-lea (100.121.135.101) via DERP(par) in 115ms
+pong from heat-lea (100.121.135.101) via DERP(par) in 107ms
+pong from heat-lea (100.121.135.101) via DERP(par) in 110ms
+direct connection not established
+# --- exit status: 1

@@ -1,0 +1,43 @@
+# command: tailscale netcheck
+# host: heat-lynn  date: 2026-11-27T19:10:25+00:00  commit: 78694de
+# ---
+2026/11/27 19:10:25 portmap: monitor: gateway and self IP changed: gw=192.168.64.1 self=192.168.64.3
+
+Report:
+	* Time: 2026-11-27 19:10:25.766520223Z
+	* UDP: true
+	* IPv4: yes, 92.118.21.105:46072
+	* IPv6: no, but OS has support
+	* MappingVariesByDestIP: false
+	* PortMapping: 
+	* CaptivePortal: false
+	* Nearest DERP: London
+	* DERP latency:
+		- lhr: 71ms    (London)
+		- ams: 71.3ms  (Amsterdam)
+		- par: 71.4ms  (Paris)
+		- fra: 71.8ms  (Frankfurt)
+		- mad: 87.3ms  (Madrid)
+		- waw: 87.7ms  (Warsaw)
+		- nue: 171.1ms (Nuremberg)
+		- nyc: 185.8ms (New York City)
+		- hel: 185.9ms (Helsinki)
+		- den: 186ms   (Denver)
+		- ord: 186.1ms (Chicago)
+		- iad: 186.1ms (Ashburn)
+		- mia: 186.2ms (Miami)
+		- dfw: 186.2ms (Dallas)
+		- dbi: 186.3ms (Dubai)
+		- tor: 187ms   (Toronto)
+		- bom: 190.3ms (Mumbai)
+		- sfo: 198.7ms (San Francisco)
+		- lax: 198.8ms (Los Angeles)
+		- nai: 210.1ms (Nairobi)
+		- sea: 211.4ms (Seattle)
+		- jnb: 239.9ms (Johannesburg)
+		- hkg: 240ms   (Hong Kong)
+		- sin: 240.7ms (Singapore)
+		- sao: 251.4ms (São Paulo)
+		- tok: 310.6ms (Tokyo)
+		- syd: 336.9ms (Sydney)
+# --- exit status: 0
