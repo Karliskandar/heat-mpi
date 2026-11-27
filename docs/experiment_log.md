@@ -652,3 +652,49 @@ The automated runner correctly executed multiple configurations and verified ide
 This was a serial-versus-serial smoke test. Actual MPI correctness testing remains pending until the strip and block implementations are integrated.
 
 **Status:** Passed — automation smoke test.
+## 2026-11-27 — Distributed MPI cluster validation
+
+Launcher: heat-karl
+Network: Tailscale
+MPI implementation: OpenMPI
+
+### Cluster configuration
+
+- heat-karl: 2 slots
+- heat-lynn: 4 slots
+- heat-lea: 8 slots
+
+### Test A — One process per VM
+
+Command: mpirun with hostfile, -np 3,
+--map-by ppr:1:node and Tailscale TCP settings.
+
+Result:
+- heat-karl: 1 process
+- heat-lynn: 1 process
+- heat-lea: 1 process
+
+Status: PASS
+Evidence: results/mpi_three_vm_launch.txt
+
+### Test B — Full cluster allocation
+
+Command: mpirun with hostfile, -np 14,
+and Tailscale TCP settings.
+
+Result:
+- heat-karl: 2 processes
+- heat-lynn: 4 processes
+- heat-lea: 8 processes
+
+Status: PASS
+Evidence: results/mpi_14_process_launch.txt
+
+### Conclusion
+
+Distributed MPI process launching was verified from
+heat-karl across all three Ubuntu virtual machines.
+
+This validates remote process placement, but does not
+yet establish MPI message correctness, ping-pong
+performance, or heat-solver numerical correctness.
