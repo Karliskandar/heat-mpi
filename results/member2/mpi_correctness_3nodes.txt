@@ -1,0 +1,8 @@
+PASS case=1 N=8 P=3 decomp=strips
+PASS case=1 N=17 P=3 decomp=strips
+PASS case=2 N=8 P=3 decomp=strips
+PASS case=2 N=17 P=3 decomp=strips
+PASS case=V N=8 P=3 decomp=strips
+PASS case=V N=17 P=3 decomp=strips
+
+Correctness tests: 6/6 passed
