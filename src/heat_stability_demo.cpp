@@ -36,7 +36,7 @@ void run_experiment(double r, const std::string& name) {
     }
 
     std::string csv_path =
-        "results/stability_" + name + "_N64.csv";
+        "results/serial/stability_" + name + "_N64.csv";
 
     std::ofstream csv(csv_path);
     if (!csv) {
@@ -94,7 +94,7 @@ void run_experiment(double r, const std::string& name) {
 
     // Save final field so we can create a heatmap.
     std::string bin_path =
-        "results/stability_" + name + "_N64.bin";
+        "results/serial/stability_" + name + "_N64.bin";
 
     std::ofstream binary(bin_path, std::ios::binary);
     if (!binary) {

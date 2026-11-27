@@ -1,0 +1,10 @@
+    N    steps        err_inf         err_l2    p_obs
+   16       64     0.00166337    0.000831685        -
+   32      256    0.000414182    0.000207091   2.0058
+   64     1024    0.000103442    5.17212e-05   2.0014
+  128     4096    2.58542e-05    1.29271e-05   2.0004
+  256    16384    6.46314e-06    3.23157e-06   2.0001
+
+CSV saved: /home/mpi/heat-mpi/results/serial/convergence_V_table.csv
+Plot saved: /home/mpi/heat-mpi/results/serial/convergence_V_loglog.png
+exit_code=0

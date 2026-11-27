@@ -79,7 +79,7 @@ with tempfile.TemporaryDirectory() as directory:
     output = folder / "reference_check.bin"
     run_solver("V", 4, 0.2, 1, output)
 
-    reference = ROOT / "results" / "test_V_N4.bin"
+    reference = ROOT / "results" / "serial" / "test_V_N4.bin"
     assert output.read_bytes() == reference.read_bytes()
 
     print("PASS: Exact binary reference comparison")
