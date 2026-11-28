@@ -316,6 +316,11 @@ The team integration conventions are documented in:
 
 The project is under active development as part of the Parallel Programming coursework.
 
+## 2D block decomposition (Member 3)
+
+`heat_blocks` splits the grid in both directions over an MPI Cartesian process grid. Build with CMake (target `heat_blocks`) and run, for example:
+`mpirun -np 4 ./build/heat_blocks --decomp blocks --case 1 --N 64 --r 0.2 --steps 100 --out blocks.bin [--py 2 --px 2]`.
+Design, tests and the corner-ghost answer: [docs/member3_blocks.md](docs/member3_blocks.md).
 ## Member 2 — MPI strips and network tools
 
 The proposed Member 2 implementation adds `heat_strips`, `hello_mpi` and `mpi_pingpong` CMake targets when MPI is available. Install `openmpi-bin` and `libopenmpi-dev` before configuring the project. See [Member 2 setup and verification](docs/member2_setup.md) for local/cluster commands, CLI, halo debugging, correctness checks and network benchmarks. Local MPI verification passed 48/48 correctness tests under WSL2. Distributed cluster validation remains pending.

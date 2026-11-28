@@ -1,0 +1,14 @@
+# P=4, N=8192, 30 steps: block layout study on heat-lynn (ARM, 4 vCPU)
+# date: 2026-11-28T01:50:28+00:00  commit: 839d016
+decomp=strips P=4 case=1 N=8192 r=0.2 steps=30 t_final=8.94069671631e-08 t_total=0.312447047 t_comp=0.306118859 t_comm=0.017106434
+decomp=strips P=4 case=1 N=8192 r=0.2 steps=30 t_final=8.94069671631e-08 t_total=0.329890725 t_comp=0.323517741 t_comm=0.018282537
+decomp=strips P=4 case=1 N=8192 r=0.2 steps=30 t_final=8.94069671631e-08 t_total=0.316730131 t_comp=0.310448232 t_comm=0.012957459
+decomp=blocks P=4 case=1 N=8192 r=0.2 steps=30 t_final=8.94069671631e-08 t_total=0.313245895 t_comp=0.308777298 t_comm=0.015982699 py=4 px=1
+decomp=blocks P=4 case=1 N=8192 r=0.2 steps=30 t_final=8.94069671631e-08 t_total=0.32259994 t_comp=0.315270852 t_comm=0.018316827 py=4 px=1
+decomp=blocks P=4 case=1 N=8192 r=0.2 steps=30 t_final=8.94069671631e-08 t_total=0.316944197 t_comp=0.313734914 t_comm=0.010957781 py=4 px=1
+decomp=blocks P=4 case=1 N=8192 r=0.2 steps=30 t_final=8.94069671631e-08 t_total=0.33104 t_comp=0.319520733 t_comm=0.012457671 py=1 px=4
+decomp=blocks P=4 case=1 N=8192 r=0.2 steps=30 t_final=8.94069671631e-08 t_total=0.336500865 t_comp=0.326511358 t_comm=0.018405953 py=1 px=4
+decomp=blocks P=4 case=1 N=8192 r=0.2 steps=30 t_final=8.94069671631e-08 t_total=0.330395915 t_comp=0.319648213 t_comm=0.013233451 py=1 px=4
+decomp=blocks P=4 case=1 N=8192 r=0.2 steps=30 t_final=8.94069671631e-08 t_total=0.345190792 t_comp=0.336081236 t_comm=0.019921298 py=2 px=2
+decomp=blocks P=4 case=1 N=8192 r=0.2 steps=30 t_final=8.94069671631e-08 t_total=0.343673685 t_comp=0.335510356 t_comm=0.023201995 py=2 px=2
+decomp=blocks P=4 case=1 N=8192 r=0.2 steps=30 t_final=8.94069671631e-08 t_total=0.340039695 t_comp=0.332684607 t_comm=0.012690458 py=2 px=2
