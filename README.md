@@ -315,3 +315,7 @@ The team integration conventions are documented in:
     docs/integration_contract.md
 
 The project is under active development as part of the Parallel Programming coursework.
+
+## Member 2 — MPI strips and network tools
+
+The proposed Member 2 implementation adds `heat_strips`, `hello_mpi` and `mpi_pingpong` CMake targets when MPI is available. Install `openmpi-bin` and `libopenmpi-dev` before configuring the project. See [Member 2 setup and verification](docs/member2_setup.md) for local/cluster commands, CLI, halo debugging, correctness checks and network benchmarks. Local MPI verification passed 48/48 correctness tests under WSL2. Distributed cluster validation remains pending.
