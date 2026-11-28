@@ -29,10 +29,10 @@ This is an operational division of work, not a change to the professor's require
 | Three-VM infrastructure, SSH, Tailscale, Open MPI | Lea (coordination); each member configures own VM | Lea, Karl, Lynn | DONE — cluster launcher and Member 2 Allreduce evidence; individual setup evidence may still need review |
 | Three-VM MPI launcher and 14-process launch | Lea / Team | Team | DONE — `results/cluster/mpi_three_vm_launch.txt`, `mpi_14_process_launch.txt` |
 | Three-VM MPI Allreduce; mixed x86-64/ARM64 | Lea | Lea, with Karl and Lynn hosting ranks | DONE — `results/member2/allreduce_3nodes.txt` (PR #1) |
-| Three-VM MPI Hello World / setup evidence | Lea / Team | Lynn (additional evidence) | REVIEW — PR #3 |
+| Three-VM MPI Hello World / setup evidence | Lea / Team | Lynn (additional evidence) | DONE — PR #3 merged; results/cluster/lynn_cluster_summary.md and 14-rank MPI Hello World evidence |
 | Local WSL ping-pong baseline and fitting tools | Lea | Lea | DONE — three sweeps and fits in `results/network/member2_wsl_*`; PR #1 |
 | Local ping-pong inside each Ubuntu VM | Each VM owner; Lea coordinates | Each VM owner | TODO — inventory existing measurements first |
-| Lea–Karl inter-VM ping-pong | Lea coordinates; Karl assists | Lea (optimized sweep); Karl (reported successful run) | PARTIAL — Lea's 8 B–1 MiB CSV and fit pending upload; Karl's configuration/results pending confirmation; final controlled sweeps pending |
+| Lea–Karl inter-VM ping-pong | Lea coordinates; Karl assists | Lea (optimized sweep); Karl (VM participant) | PARTIAL — Lea completed one optimized 8 B–1 MiB sweep; raw CSV and fitted parameters pending upload; Karl has not yet completed a separate confirmed benchmark |
 | Lea–Lynn inter-VM ping-pong | Lea / Lynn | Pending | TODO |
 | Karl–Lynn inter-VM ping-pong | Lea coordinates; Karl / Lynn execute | Pending | TODO |
 | Final pairwise latency, inverse bandwidth and bandwidth estimates | Lea | Team supplies measurements | TODO — preserve raw CSV, fit range, repetitions, placement and network condition; distinguish WSL, VM-local and inter-VM results |
@@ -64,9 +64,9 @@ This is an operational division of work, not a change to the professor's require
 
 | Test / deliverable | Primary owner | Actual contributor | Status / evidence |
 |---|---|---|---|
-| 2D block implementation, Cartesian topology, derived column datatypes and halo exchange | Lynn | Lynn | REVIEW — branch `mpi-blocks`, `docs/member3_blocks.md`, `src/heat_blocks.cpp` |
-| Local 60-case correctness | Lynn | Lynn | REVIEW — branch `mpi-blocks`, `results/blocks/lynn_blocks_vs_serial.txt` |
-| Halo debugging and visual evidence | Lynn | Lynn | REVIEW — branch `mpi-blocks`, `results/blocks/` |
+| 2D block implementation, Cartesian topology, derived column datatypes and halo exchange | Lynn | Lynn | DONE — PR #8 merged; src/heat_blocks.cpp, src/block_grid.hpp and docs/member3_blocks.md |
+| Local 60-case correctness | Lynn | Lynn | DONE — 60/60 byte-for-byte comparisons; results/blocks/lynn_blocks_vs_serial.txt |
+| Halo debugging and visual evidence | Lynn | Lynn | DONE — results/blocks/ halo diagnostics, decomposition figure and heatmap |
 | Independent correctness review | Lynn (solver); Karl (review) | Pending | TODO — reuse existing results; rerun only for independent verification or missing configurations |
 | Multi-VM numerical correctness | Lynn; Karl assists with reference, Lea with cluster | Team | TODO |
 
@@ -80,14 +80,14 @@ This is an operational division of work, not a change to the professor's require
 | Lea's local 1D scaling analysis | Lea | REPORTED — median times, speedup and efficiency; P=1 MPI baseline; best tested P=4 for N=512 (3.13x), P=8 for N=1024 (3.62x) |
 | Lea's two-machine 1D N=128 experiments | Lea (Karl hosts rank) | REPORTED — one pilot plus three repetitions, 10 steps |
 | Lea's two-machine 1D N=512 and N=1024 pilots | Lea (Karl hosts rank) | REPORTED — one run per N, 50 steps |
-| Lynn's local serial/compute baseline | Lynn | REVIEW — branch `mpi-blocks`, `results/performance/lynn_baseline_heat-lynn.csv` |
-| Lynn's local comparative strong scaling (strips AND blocks) | Lynn | REVIEW — branch `mpi-blocks`, `results/performance/lynn_strong_local_heat-lynn.csv` and raw outputs |
-| Lynn's local comparative weak scaling (strips AND blocks) | Lynn | REVIEW — branch `mpi-blocks`, `results/performance/lynn_weak_local_heat-lynn.csv` and raw outputs |
-| Lynn's process-grid shape study and anomaly diagnostics | Lynn | REVIEW — branch `mpi-blocks`, `results/performance/lynn_shape_study_N8192_P4.txt`, `lynn_anomaly_N1774_P3_diag*` |
+| Lynn's local serial/compute baseline | Lynn | DONE — results/performance/lynn_baseline_heat-lynn.csv and raw results |
+| Lynn's local comparative strong scaling (strips AND blocks) | Lynn | DONE — results/performance/lynn_strong_local_heat-lynn.csv, raw results and plot |
+| Lynn's local comparative weak scaling (strips AND blocks) | Lynn | DONE — results/performance/lynn_weak_local_heat-lynn.csv, raw results and plot; anomaly documented |
+| Lynn's process-grid shape study and anomaly diagnostics | Lynn | DONE — results/performance/lynn_shape_study_N8192_P4.txt and lynn_anomaly_N1774_P3_diag.csv |
 | Final controlled multi-VM 1D performance | Lea; Team assists | PARTIAL — pilots above; agree missing configurations with Lynn |
 | Final controlled multi-VM 2D performance | Lynn; Team assists | TODO |
 | Final communication model parameters | Lea (measurement); Lynn (model integration) | PARTIAL — local and preliminary remote estimates; final controlled pairwise measurements pending |
-| Comparative 1D/2D model, speedup, efficiency, strong/weak scaling and graphs | Lynn (analysis lead); Lea and Karl supply datasets | PARTIAL — provisional model on `mpi-blocks`, `docs/member3_performance_model.md`; final matched measurements pending |
+| Comparative 1D/2D model, speedup, efficiency, strong/weak scaling and graphs | Lynn (analysis lead); Lea and Karl supply datasets | PARTIAL — docs/member3_performance_model.md and analysis scripts merged in PR #8; final distributed measurements and calibration pending |
 
 Lea's local measurements and Lynn's comparative ARM-VM measurements are distinct datasets, not interchangeable duplicates: host, process counts, iteration counts and MPI settings differ. Preserve both and credit their respective contributors. Do not rerun either dataset merely because a different person coordinates the final analysis. Use matched workloads, timing definitions, compiler flags, placement and MPI settings for controlled comparisons; identify the serial versus P=1 MPI baseline. Keep preliminary network and scheduling results separate from final controlled results.
 
@@ -96,8 +96,8 @@ Lea's local measurements and Lynn's comparative ARM-VM measurements are distinct
 | Owner | Next action |
 |---|---|
 | Lea | Publish existing 1D raw logs, CSVs, summaries, quick ping-pong source and fit with configuration and source provenance; label diagnostics and incomplete runs. Coordinate final missing network and 1D distributed measurements. |
-| Karl | Provide his reported ping-pong data/configuration and matched serial reference timings where missing; review integration and verify evidence inventory. |
-| Lynn | Integrate and review existing 2D and comparative performance evidence; coordinate common Part 4 configurations and final analysis, then complete missing 2D distributed experiments. |
+| Karl | Coordinate with Lea to obtain her existing Karl-Lea ping-pong CSV and benchmark configuration; provide matched serial reference timings where needed; independently validate the integrated 2D solver and verify the evidence inventory. |
+| Lynn | Review merged 2D and local performance results; coordinate final benchmark configurations, multi-VM 2D correctness, distributed scaling and model calibration. |
 | Team | Synchronize source versions and executable paths; agree on required missing configurations against the project PDF; run final controlled tests on the same private network or hotspot when available. |
 
 Use the directory conventions in `results/README.md`: new cluster/network evidence under `results/cluster/`, strip correctness under `results/strips/`, block correctness under `results/blocks/`, and performance datasets under `results/performance/`. Existing historical paths remain valid until a coordinated migration updates their references.
