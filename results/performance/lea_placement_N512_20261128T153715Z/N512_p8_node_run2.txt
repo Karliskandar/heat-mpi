@@ -1,0 +1,58 @@
+ Data for JOB [40422,1] offset 0 Total slots allocated 14
+
+ ========================   JOB MAP   ========================
+
+ Data for node: heat-lea	Num slots: 8	Max slots: 0	Num procs: 4
+        Process OMPI jobid: [40422,1] App: 0 Process rank: 0 Bound: N/A
+        Process OMPI jobid: [40422,1] App: 0 Process rank: 3 Bound: N/A
+        Process OMPI jobid: [40422,1] App: 0 Process rank: 6 Bound: N/A
+        Process OMPI jobid: [40422,1] App: 0 Process rank: 7 Bound: N/A
+
+ Data for node: 100.121.135.42	Num slots: 2	Max slots: 0	Num procs: 2
+        Process OMPI jobid: [40422,1] App: 0 Process rank: 1 Bound: N/A
+        Process OMPI jobid: [40422,1] App: 0 Process rank: 4 Bound: N/A
+
+ Data for node: 100.80.103.39	Num slots: 4	Max slots: 0	Num procs: 2
+        Process OMPI jobid: [40422,1] App: 0 Process rank: 2 Bound: N/A
+        Process OMPI jobid: [40422,1] App: 0 Process rank: 5 Bound: N/A
+
+ =============================================================
+ Data for JOB [40422,1] offset 0 Total slots allocated 14
+
+ ========================   JOB MAP   ========================
+
+ Data for node: heat-lea	Num slots: 8	Max slots: 0	Num procs: 4
+        Process OMPI jobid: [40422,1] App: 0 Process rank: 0 Bound: N/A
+        Process OMPI jobid: [40422,1] App: 0 Process rank: 3 Bound: N/A
+        Process OMPI jobid: [40422,1] App: 0 Process rank: 6 Bound: N/A
+        Process OMPI jobid: [40422,1] App: 0 Process rank: 7 Bound: N/A
+
+ Data for node: 100.121.135.42	Num slots: 2	Max slots: 0	Num procs: 2
+        Process OMPI jobid: [40422,1] App: 0 Process rank: 1 Bound: N/A
+        Process OMPI jobid: [40422,1] App: 0 Process rank: 4 Bound: N/A
+
+ Data for node: 100.80.103.39	Num slots: 4	Max slots: 0	Num procs: 2
+        Process OMPI jobid: [40422,1] App: 0 Process rank: 2 Bound: N/A
+        Process OMPI jobid: [40422,1] App: 0 Process rank: 5 Bound: N/A
+
+ =============================================================
+ Data for JOB [40422,1] offset 0 Total slots allocated 14
+
+ ========================   JOB MAP   ========================
+
+ Data for node: heat-lea	Num slots: 8	Max slots: 0	Num procs: 4
+        Process OMPI jobid: [40422,1] App: 0 Process rank: 0 Bound: N/A
+        Process OMPI jobid: [40422,1] App: 0 Process rank: 3 Bound: N/A
+        Process OMPI jobid: [40422,1] App: 0 Process rank: 6 Bound: N/A
+        Process OMPI jobid: [40422,1] App: 0 Process rank: 7 Bound: N/A
+
+ Data for node: 100.121.135.42	Num slots: 2	Max slots: 0	Num procs: 2
+        Process OMPI jobid: [40422,1] App: 0 Process rank: 1 Bound: N/A
+        Process OMPI jobid: [40422,1] App: 0 Process rank: 4 Bound: N/A
+
+ Data for node: 100.80.103.39	Num slots: 4	Max slots: 0	Num procs: 2
+        Process OMPI jobid: [40422,1] App: 0 Process rank: 2 Bound: N/A
+        Process OMPI jobid: [40422,1] App: 0 Process rank: 5 Bound: N/A
+
+ =============================================================
+decomp=strips P=8 case=2 N=512 r=0.2 steps=50 t_final=3.81469726562e-05 t_total=3.982975264 t_comp=0.010279076 t_comm=3.973991602

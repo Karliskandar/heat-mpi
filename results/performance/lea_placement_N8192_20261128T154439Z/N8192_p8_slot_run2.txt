@@ -1,0 +1,46 @@
+ Data for JOB [39802,1] offset 0 Total slots allocated 14
+
+ ========================   JOB MAP   ========================
+
+ Data for node: heat-lea	Num slots: 8	Max slots: 0	Num procs: 8
+        Process OMPI jobid: [39802,1] App: 0 Process rank: 0 Bound: N/A
+        Process OMPI jobid: [39802,1] App: 0 Process rank: 1 Bound: N/A
+        Process OMPI jobid: [39802,1] App: 0 Process rank: 2 Bound: N/A
+        Process OMPI jobid: [39802,1] App: 0 Process rank: 3 Bound: N/A
+        Process OMPI jobid: [39802,1] App: 0 Process rank: 4 Bound: N/A
+        Process OMPI jobid: [39802,1] App: 0 Process rank: 5 Bound: N/A
+        Process OMPI jobid: [39802,1] App: 0 Process rank: 6 Bound: N/A
+        Process OMPI jobid: [39802,1] App: 0 Process rank: 7 Bound: N/A
+
+ =============================================================
+ Data for JOB [39802,1] offset 0 Total slots allocated 14
+
+ ========================   JOB MAP   ========================
+
+ Data for node: heat-lea	Num slots: 8	Max slots: 0	Num procs: 8
+        Process OMPI jobid: [39802,1] App: 0 Process rank: 0 Bound: N/A
+        Process OMPI jobid: [39802,1] App: 0 Process rank: 1 Bound: N/A
+        Process OMPI jobid: [39802,1] App: 0 Process rank: 2 Bound: N/A
+        Process OMPI jobid: [39802,1] App: 0 Process rank: 3 Bound: N/A
+        Process OMPI jobid: [39802,1] App: 0 Process rank: 4 Bound: N/A
+        Process OMPI jobid: [39802,1] App: 0 Process rank: 5 Bound: N/A
+        Process OMPI jobid: [39802,1] App: 0 Process rank: 6 Bound: N/A
+        Process OMPI jobid: [39802,1] App: 0 Process rank: 7 Bound: N/A
+
+ =============================================================
+ Data for JOB [39802,1] offset 0 Total slots allocated 14
+
+ ========================   JOB MAP   ========================
+
+ Data for node: heat-lea	Num slots: 8	Max slots: 0	Num procs: 8
+        Process OMPI jobid: [39802,1] App: 0 Process rank: 0 Bound: N/A
+        Process OMPI jobid: [39802,1] App: 0 Process rank: 1 Bound: N/A
+        Process OMPI jobid: [39802,1] App: 0 Process rank: 2 Bound: N/A
+        Process OMPI jobid: [39802,1] App: 0 Process rank: 3 Bound: N/A
+        Process OMPI jobid: [39802,1] App: 0 Process rank: 4 Bound: N/A
+        Process OMPI jobid: [39802,1] App: 0 Process rank: 5 Bound: N/A
+        Process OMPI jobid: [39802,1] App: 0 Process rank: 6 Bound: N/A
+        Process OMPI jobid: [39802,1] App: 0 Process rank: 7 Bound: N/A
+
+ =============================================================
+decomp=strips P=8 case=2 N=8192 r=0.2 steps=50 t_final=1.49011611938e-07 t_total=1.48770871 t_comp=1.391831927 t_comm=0.238655521

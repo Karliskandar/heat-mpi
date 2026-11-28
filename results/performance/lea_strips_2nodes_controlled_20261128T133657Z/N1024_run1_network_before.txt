@@ -1,0 +1,4 @@
+heat-lea -
+heat-karl active; direct [endpoint redacted] tx 769916 rx 761060
+heat-lynn active; relay "par"; offline, last seen 24m ago, tx 8424 rx 0
+macbook-pro offline, last seen 1m ago
