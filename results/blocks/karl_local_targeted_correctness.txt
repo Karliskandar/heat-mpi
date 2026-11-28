@@ -1,0 +1,15 @@
+PASS case=1 N=8 P=2 decomp=blocks
+PASS case=1 N=8 P=4 decomp=blocks
+PASS case=1 N=8 P=6 decomp=blocks
+PASS case=1 N=17 P=2 decomp=blocks
+PASS case=1 N=17 P=4 decomp=blocks
+PASS case=1 N=17 P=6 decomp=blocks
+PASS case=V N=8 P=2 decomp=blocks
+PASS case=V N=8 P=4 decomp=blocks
+PASS case=V N=8 P=6 decomp=blocks
+PASS case=V N=17 P=2 decomp=blocks
+PASS case=V N=17 P=4 decomp=blocks
+PASS case=V N=17 P=6 decomp=blocks
+
+Correctness tests: 12/12 passed
+test_exit_code=0
