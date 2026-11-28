@@ -1,0 +1,8 @@
+# command: tailscale status
+# host: heat-lynn  date: 2026-11-27T19:10:02+00:00  commit: 78694de
+# ---
+100.80.103.39    heat-lynn    najm.lynn@      linux  -  
+100.121.135.42   heat-karl    karliskandar7@  linux  -  
+100.121.135.101  heat-lea     lea-matta@      linux  -  
+100.103.2.53     macbook-pro  najm.lynn@      macOS  -  
+# --- exit status: 0

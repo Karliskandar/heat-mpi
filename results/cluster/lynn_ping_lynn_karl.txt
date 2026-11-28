@@ -1,0 +1,15 @@
+# command: tailscale ping -c 10 heat-karl
+# host: heat-lynn  date: 2026-11-27T19:10:02+00:00  commit: 78694de
+# ---
+pong from heat-karl (100.121.135.42) via DERP(par) in 106ms
+pong from heat-karl (100.121.135.42) via DERP(par) in 156ms
+pong from heat-karl (100.121.135.42) via DERP(par) in 134ms
+pong from heat-karl (100.121.135.42) via DERP(par) in 118ms
+pong from heat-karl (100.121.135.42) via DERP(par) in 113ms
+pong from heat-karl (100.121.135.42) via DERP(par) in 120ms
+pong from heat-karl (100.121.135.42) via DERP(par) in 113ms
+pong from heat-karl (100.121.135.42) via DERP(par) in 190ms
+pong from heat-karl (100.121.135.42) via DERP(par) in 143ms
+pong from heat-karl (100.121.135.42) via DERP(par) in 105ms
+direct connection not established
+# --- exit status: 1

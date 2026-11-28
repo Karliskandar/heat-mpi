@@ -1,0 +1,18 @@
+# command: mpirun --hostfile ~/hosts -np 14 --mca oob_tcp_if_include tailscale0 --mca btl_tcp_if_include tailscale0 --mca btl tcp,self hostname
+# host: heat-lynn  date: 2026-11-27T19:10:31+00:00  commit: 78694de
+# ---
+heat-lynn
+heat-lynn
+heat-lynn
+heat-lynn
+heat-lea
+heat-lea
+heat-lea
+heat-lea
+heat-lea
+heat-lea
+heat-lea
+heat-lea
+heat-karl
+heat-karl
+# --- exit status: 0
