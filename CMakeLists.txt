@@ -30,3 +30,13 @@ target_compile_options(heat_stability_demo PRIVATE
     -O2
     -ffp-contract=off
 )
+
+# Member 3: 2D block decomposition (needs MPI)
+find_package(MPI QUIET COMPONENTS CXX)
+if(MPI_CXX_FOUND)
+    add_executable(heat_blocks src/heat_blocks.cpp)
+    target_link_libraries(heat_blocks PRIVATE MPI::MPI_CXX)
+    target_compile_options(heat_blocks PRIVATE -O2 -ffp-contract=off)
+else()
+    message(STATUS "MPI not found: heat_blocks not built")
+endif()
