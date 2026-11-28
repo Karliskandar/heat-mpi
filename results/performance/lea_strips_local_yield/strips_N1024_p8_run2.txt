@@ -1,0 +1,1 @@
+decomp=strips P=8 case=2 N=1024 r=0.2 steps=50 t_final=9.53674316406e-06 t_total=0.0098538 t_comp=0.004534946 t_comm=0.006271683
