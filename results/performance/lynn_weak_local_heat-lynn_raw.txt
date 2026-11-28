@@ -1,0 +1,90 @@
+### mpirun -np 1 /tmp/strips/heat_strips --case 1 --N 1024 --r 0.2 --steps 1500  (repeat 1, 2026-11-28T01:55:49)
+decomp=strips P=1 case=1 N=1024 r=0.2 steps=1500 t_final=0.000286102294922 t_total=0.686815924 t_comp=0.68667634 t_comm=6.87270000035e-05
+
+### mpirun -np 1 /tmp/strips/heat_strips --case 1 --N 1024 --r 0.2 --steps 1500  (repeat 2, 2026-11-28T01:55:49)
+decomp=strips P=1 case=1 N=1024 r=0.2 steps=1500 t_final=0.000286102294922 t_total=0.69387137 t_comp=0.693721925 t_comm=7.29769999995e-05
+
+### mpirun -np 1 /tmp/strips/heat_strips --case 1 --N 1024 --r 0.2 --steps 1500  (repeat 3, 2026-11-28T01:55:50)
+decomp=strips P=1 case=1 N=1024 r=0.2 steps=1500 t_final=0.000286102294922 t_total=0.707839984 t_comp=0.707678629 t_comm=8.25889999988e-05
+
+### mpirun -np 1 build/heat_blocks --case 1 --N 1024 --r 0.2 --steps 1500  (repeat 1, 2026-11-28T01:55:51)
+decomp=blocks P=1 case=1 N=1024 r=0.2 steps=1500 t_final=0.000286102294922 t_total=0.692644971 t_comp=0.692461415 t_comm=0.000101033 py=1 px=1
+
+### mpirun -np 1 build/heat_blocks --case 1 --N 1024 --r 0.2 --steps 1500  (repeat 2, 2026-11-28T01:55:52)
+decomp=blocks P=1 case=1 N=1024 r=0.2 steps=1500 t_final=0.000286102294922 t_total=0.68933842 t_comp=0.689167689 t_comm=9.41159999987e-05 py=1 px=1
+
+### mpirun -np 1 build/heat_blocks --case 1 --N 1024 --r 0.2 --steps 1500  (repeat 3, 2026-11-28T01:55:52)
+decomp=blocks P=1 case=1 N=1024 r=0.2 steps=1500 t_final=0.000286102294922 t_total=0.68969907 t_comp=0.68953262 t_comm=8.99189999994e-05 py=1 px=1
+
+### mpirun -np 2 /tmp/strips/heat_strips --case 1 --N 1448 --r 0.2 --steps 1500  (repeat 1, 2026-11-28T01:55:53)
+decomp=strips P=2 case=1 N=1448 r=0.2 steps=1500 t_final=0.000143081713012 t_total=0.668986147 t_comp=0.657227959 t_comm=0.012048772
+
+### mpirun -np 2 /tmp/strips/heat_strips --case 1 --N 1448 --r 0.2 --steps 1500  (repeat 2, 2026-11-28T01:55:54)
+decomp=strips P=2 case=1 N=1448 r=0.2 steps=1500 t_final=0.000143081713012 t_total=0.667409722 t_comp=0.656953439 t_comm=0.012567343
+
+### mpirun -np 2 /tmp/strips/heat_strips --case 1 --N 1448 --r 0.2 --steps 1500  (repeat 3, 2026-11-28T01:55:55)
+decomp=strips P=2 case=1 N=1448 r=0.2 steps=1500 t_final=0.000143081713012 t_total=0.669261172 t_comp=0.6573786 t_comm=0.012129782
+
+### mpirun -np 2 build/heat_blocks --case 1 --N 1448 --r 0.2 --steps 1500  (repeat 1, 2026-11-28T01:55:55)
+decomp=blocks P=2 case=1 N=1448 r=0.2 steps=1500 t_final=0.000143081713012 t_total=0.669987106 t_comp=0.657904403 t_comm=0.012157534 py=2 px=1
+
+### mpirun -np 2 build/heat_blocks --case 1 --N 1448 --r 0.2 --steps 1500  (repeat 2, 2026-11-28T01:55:56)
+decomp=blocks P=2 case=1 N=1448 r=0.2 steps=1500 t_final=0.000143081713012 t_total=0.667147293 t_comp=0.655693424 t_comm=0.011773115 py=2 px=1
+
+### mpirun -np 2 build/heat_blocks --case 1 --N 1448 --r 0.2 --steps 1500  (repeat 3, 2026-11-28T01:55:57)
+decomp=blocks P=2 case=1 N=1448 r=0.2 steps=1500 t_final=0.000143081713012 t_total=0.668522963 t_comp=0.656781859 t_comm=0.011787043 py=2 px=1
+
+### mpirun -np 3 /tmp/strips/heat_strips --case 1 --N 1774 --r 0.2 --steps 1500  (repeat 1, 2026-11-28T01:56:01)
+decomp=strips P=3 case=1 N=1774 r=0.2 steps=1500 t_final=9.53265825166e-05 t_total=4.270472606 t_comp=4.251936617 t_comm=1.224957348
+
+### mpirun -np 3 /tmp/strips/heat_strips --case 1 --N 1774 --r 0.2 --steps 1500  (repeat 2, 2026-11-28T01:56:06)
+decomp=strips P=3 case=1 N=1774 r=0.2 steps=1500 t_final=9.53265825166e-05 t_total=4.577012086 t_comp=4.562797718 t_comm=0.965608727
+
+### mpirun -np 3 /tmp/strips/heat_strips --case 1 --N 1774 --r 0.2 --steps 1500  (repeat 3, 2026-11-28T01:56:11)
+decomp=strips P=3 case=1 N=1774 r=0.2 steps=1500 t_final=9.53265825166e-05 t_total=4.648642964 t_comp=4.589466103 t_comm=0.429574644
+
+### mpirun -np 3 build/heat_blocks --case 1 --N 1774 --r 0.2 --steps 1500  (repeat 1, 2026-11-28T01:56:15)
+decomp=blocks P=3 case=1 N=1774 r=0.2 steps=1500 t_final=9.53265825166e-05 t_total=4.717341068 t_comp=4.580926179 t_comm=1.652029669 py=3 px=1
+
+### mpirun -np 3 build/heat_blocks --case 1 --N 1774 --r 0.2 --steps 1500  (repeat 2, 2026-11-28T01:56:19)
+decomp=blocks P=3 case=1 N=1774 r=0.2 steps=1500 t_final=9.53265825166e-05 t_total=3.581429819 t_comp=3.568694254 t_comm=2.907078107 py=3 px=1
+
+### mpirun -np 3 build/heat_blocks --case 1 --N 1774 --r 0.2 --steps 1500  (repeat 3, 2026-11-28T01:56:23)
+decomp=blocks P=3 case=1 N=1774 r=0.2 steps=1500 t_final=9.53265825166e-05 t_total=4.193160075 t_comp=4.171926824 t_comm=1.017544795 py=3 px=1
+
+### mpirun -np 4 /tmp/strips/heat_strips --case 1 --N 2048 --r 0.2 --steps 1500  (repeat 1, 2026-11-28T01:56:24)
+decomp=strips P=4 case=1 N=2048 r=0.2 steps=1500 t_final=7.15255737305e-05 t_total=1.054036659 t_comp=0.989503471 t_comm=0.092705765
+
+### mpirun -np 4 /tmp/strips/heat_strips --case 1 --N 2048 --r 0.2 --steps 1500  (repeat 2, 2026-11-28T01:56:25)
+decomp=strips P=4 case=1 N=2048 r=0.2 steps=1500 t_final=7.15255737305e-05 t_total=0.995738203 t_comp=0.951601379 t_comm=0.06170122
+
+### mpirun -np 4 /tmp/strips/heat_strips --case 1 --N 2048 --r 0.2 --steps 1500  (repeat 3, 2026-11-28T01:56:27)
+decomp=strips P=4 case=1 N=2048 r=0.2 steps=1500 t_final=7.15255737305e-05 t_total=0.992064782 t_comp=0.968549591 t_comm=0.057720658
+
+### mpirun -np 4 build/heat_blocks --case 1 --N 2048 --r 0.2 --steps 1500  (repeat 1, 2026-11-28T01:56:28)
+decomp=blocks P=4 case=1 N=2048 r=0.2 steps=1500 t_final=7.15255737305e-05 t_total=0.965001311 t_comp=0.917048745 t_comm=0.109420819 py=2 px=2
+
+### mpirun -np 4 build/heat_blocks --case 1 --N 2048 --r 0.2 --steps 1500  (repeat 2, 2026-11-28T01:56:29)
+decomp=blocks P=4 case=1 N=2048 r=0.2 steps=1500 t_final=7.15255737305e-05 t_total=0.99561088 t_comp=0.935846914 t_comm=0.140788188 py=2 px=2
+
+### mpirun -np 4 build/heat_blocks --case 1 --N 2048 --r 0.2 --steps 1500  (repeat 3, 2026-11-28T01:56:30)
+decomp=blocks P=4 case=1 N=2048 r=0.2 steps=1500 t_final=7.15255737305e-05 t_total=0.991076814 t_comp=0.910066135 t_comm=0.129600888 py=2 px=2
+
+### mpirun -np 3 /tmp/strips/heat_strips --case 1 --N 1770 --r 0.2 --steps 1500  (repeat 1, 2026-11-28T02:03:07)
+decomp=strips P=3 case=1 N=1770 r=0.2 steps=1500 t_final=9.57579239682e-05 t_total=0.689236688 t_comp=0.672534437 t_comm=0.02488436
+
+### mpirun -np 3 /tmp/strips/heat_strips --case 1 --N 1770 --r 0.2 --steps 1500  (repeat 2, 2026-11-28T02:03:08)
+decomp=strips P=3 case=1 N=1770 r=0.2 steps=1500 t_final=9.57579239682e-05 t_total=0.690846103 t_comp=0.671373048 t_comm=0.020568056
+
+### mpirun -np 3 /tmp/strips/heat_strips --case 1 --N 1770 --r 0.2 --steps 1500  (repeat 3, 2026-11-28T02:03:09)
+decomp=strips P=3 case=1 N=1770 r=0.2 steps=1500 t_final=9.57579239682e-05 t_total=0.70372046 t_comp=0.682443502 t_comm=0.030775667
+
+### mpirun -np 3 build/heat_blocks --case 1 --N 1770 --r 0.2 --steps 1500  (repeat 1, 2026-11-28T02:03:09)
+decomp=blocks P=3 case=1 N=1770 r=0.2 steps=1500 t_final=9.57579239682e-05 t_total=0.706220294 t_comp=0.684173972 t_comm=0.027008785 py=3 px=1
+
+### mpirun -np 3 build/heat_blocks --case 1 --N 1770 --r 0.2 --steps 1500  (repeat 2, 2026-11-28T02:03:10)
+decomp=blocks P=3 case=1 N=1770 r=0.2 steps=1500 t_final=9.57579239682e-05 t_total=0.724343952 t_comp=0.695875314 t_comm=0.03608306 py=3 px=1
+
+### mpirun -np 3 build/heat_blocks --case 1 --N 1770 --r 0.2 --steps 1500  (repeat 3, 2026-11-28T02:03:11)
+decomp=blocks P=3 case=1 N=1770 r=0.2 steps=1500 t_final=9.57579239682e-05 t_total=0.697767197 t_comp=0.677843273 t_comm=0.026484621 py=3 px=1
+
