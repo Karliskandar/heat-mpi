@@ -67,7 +67,7 @@ This is an operational division of work, not a change to the professor's require
 | 2D block implementation, Cartesian topology, derived column datatypes and halo exchange | Lynn | Lynn | DONE — PR #8 merged; src/heat_blocks.cpp, src/block_grid.hpp and docs/member3_blocks.md |
 | Local 60-case correctness | Lynn | Lynn | DONE — 60/60 byte-for-byte comparisons; results/blocks/lynn_blocks_vs_serial.txt |
 | Halo debugging and visual evidence | Lynn | Lynn | DONE — results/blocks/ halo diagnostics, decomposition figure and heatmap |
-| Independent correctness review | Lynn (solver); Karl (review) | Pending | TODO — reuse existing results; rerun only for independent verification or missing configurations |
+| Independent correctness review | Lynn (solver); Karl (review) | Karl | DONE — 13/13 local tests passed on heat-karl (x86-64); results/blocks/karl_local_validation.md |
 | Multi-VM numerical correctness | Lynn; Karl assists with reference, Lea with cluster | Team | TODO |
 
 ## Part 4 — Performance (collaborative; Lynn coordinates final analysis)
