@@ -315,3 +315,9 @@ The team integration conventions are documented in:
     docs/integration_contract.md
 
 The project is under active development as part of the Parallel Programming coursework.
+
+## 2D block decomposition (Member 3)
+
+`heat_blocks` splits the grid in both directions over an MPI Cartesian process grid. Build with CMake (target `heat_blocks`) and run, for example:
+`mpirun -np 4 ./build/heat_blocks --decomp blocks --case 1 --N 64 --r 0.2 --steps 100 --out blocks.bin [--py 2 --px 2]`.
+Design, tests and the corner-ghost answer: [docs/member3_blocks.md](docs/member3_blocks.md).
