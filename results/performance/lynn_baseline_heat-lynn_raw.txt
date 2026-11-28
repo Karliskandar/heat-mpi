@@ -1,0 +1,45 @@
+### build/heat_serial --case 1 --N 512 --r 0.2 --steps 2000  (repeat 1, 2026-11-28T01:37:09)
+decomp=serial P=1 case=1 N=512 r=0.2 steps=2000 t_final=0.00152587890625 t_comp=0.19647166 t_comm=0
+
+### build/heat_serial --case 1 --N 512 --r 0.2 --steps 2000  (repeat 2, 2026-11-28T01:37:09)
+decomp=serial P=1 case=1 N=512 r=0.2 steps=2000 t_final=0.00152587890625 t_comp=0.189792708 t_comm=0
+
+### build/heat_serial --case 1 --N 512 --r 0.2 --steps 2000  (repeat 3, 2026-11-28T01:37:09)
+decomp=serial P=1 case=1 N=512 r=0.2 steps=2000 t_final=0.00152587890625 t_comp=0.190783893 t_comm=0
+
+### build/heat_serial --case 1 --N 1024 --r 0.2 --steps 1000  (repeat 1, 2026-11-28T01:37:09)
+decomp=serial P=1 case=1 N=1024 r=0.2 steps=1000 t_final=0.000190734863281 t_comp=0.381269172 t_comm=0
+
+### build/heat_serial --case 1 --N 1024 --r 0.2 --steps 1000  (repeat 2, 2026-11-28T01:37:10)
+decomp=serial P=1 case=1 N=1024 r=0.2 steps=1000 t_final=0.000190734863281 t_comp=0.392436256 t_comm=0
+
+### build/heat_serial --case 1 --N 1024 --r 0.2 --steps 1000  (repeat 3, 2026-11-28T01:37:10)
+decomp=serial P=1 case=1 N=1024 r=0.2 steps=1000 t_final=0.000190734863281 t_comp=0.381091825 t_comm=0
+
+### build/heat_serial --case 1 --N 2048 --r 0.2 --steps 300  (repeat 1, 2026-11-28T01:37:11)
+decomp=serial P=1 case=1 N=2048 r=0.2 steps=300 t_final=1.43051147461e-05 t_comp=0.522154618 t_comm=0
+
+### build/heat_serial --case 1 --N 2048 --r 0.2 --steps 300  (repeat 2, 2026-11-28T01:37:11)
+decomp=serial P=1 case=1 N=2048 r=0.2 steps=300 t_final=1.43051147461e-05 t_comp=0.519277184 t_comm=0
+
+### build/heat_serial --case 1 --N 2048 --r 0.2 --steps 300  (repeat 3, 2026-11-28T01:37:12)
+decomp=serial P=1 case=1 N=2048 r=0.2 steps=300 t_final=1.43051147461e-05 t_comp=0.512576245 t_comm=0
+
+### build/heat_serial --case 1 --N 4096 --r 0.2 --steps 100  (repeat 1, 2026-11-28T01:37:13)
+decomp=serial P=1 case=1 N=4096 r=0.2 steps=100 t_final=1.19209289551e-06 t_comp=0.75010785 t_comm=0
+
+### build/heat_serial --case 1 --N 4096 --r 0.2 --steps 100  (repeat 2, 2026-11-28T01:37:13)
+decomp=serial P=1 case=1 N=4096 r=0.2 steps=100 t_final=1.19209289551e-06 t_comp=0.753106125 t_comm=0
+
+### build/heat_serial --case 1 --N 4096 --r 0.2 --steps 100  (repeat 3, 2026-11-28T01:37:14)
+decomp=serial P=1 case=1 N=4096 r=0.2 steps=100 t_final=1.19209289551e-06 t_comp=0.747938775 t_comm=0
+
+### build/heat_serial --case 1 --N 8192 --r 0.2 --steps 30  (repeat 1, 2026-11-28T01:37:17)
+decomp=serial P=1 case=1 N=8192 r=0.2 steps=30 t_final=8.94069671631e-08 t_comp=0.821643854 t_comm=0
+
+### build/heat_serial --case 1 --N 8192 --r 0.2 --steps 30  (repeat 2, 2026-11-28T01:37:18)
+decomp=serial P=1 case=1 N=8192 r=0.2 steps=30 t_final=8.94069671631e-08 t_comp=0.813018796 t_comm=0
+
+### build/heat_serial --case 1 --N 8192 --r 0.2 --steps 30  (repeat 3, 2026-11-28T01:37:19)
+decomp=serial P=1 case=1 N=8192 r=0.2 steps=30 t_final=8.94069671631e-08 t_comp=0.810416362 t_comm=0
+
