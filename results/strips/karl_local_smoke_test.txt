@@ -1,0 +1,4 @@
+PASS case=2 N=8 P=1 decomp=strips
+PASS case=2 N=8 P=2 decomp=strips
+
+Correctness tests: 2/2 passed
