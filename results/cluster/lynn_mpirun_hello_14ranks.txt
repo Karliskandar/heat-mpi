@@ -1,0 +1,18 @@
+# command: mpirun --hostfile ~/hosts -np 14 --mca oob_tcp_if_include tailscale0 --mca btl_tcp_if_include tailscale0 --mca btl tcp,self ~/heat-mpi/scratch/hello
+# host: heat-lynn  date: 2026-11-27T19:10:35+00:00  commit: 78694de
+# ---
+rank 0 of 14 on heat-lynn
+rank 1 of 14 on heat-lynn
+rank 2 of 14 on heat-lynn
+rank 3 of 14 on heat-lynn
+rank 10 of 14 on heat-lea
+rank 9 of 14 on heat-lea
+rank 6 of 14 on heat-lea
+rank 8 of 14 on heat-lea
+rank 11 of 14 on heat-lea
+rank 7 of 14 on heat-lea
+rank 13 of 14 on heat-lea
+rank 12 of 14 on heat-lea
+rank 4 of 14 on heat-karl
+rank 5 of 14 on heat-karl
+# --- exit status: 0

@@ -1,0 +1,14 @@
+# command: hostname; lsb_release -ds; uname -m; lscpu | grep -E "Model name|^CPU\(s\)"; free -h; mpirun --version | head -1; tailscale ip -4
+# host: heat-lynn  date: 2026-11-27T19:10:02+00:00  commit: 78694de
+# ---
+heat-lynn
+Ubuntu 24.04.5 LTS
+aarch64
+CPU(s):                                  4
+Model name:                              -
+               total        used        free      shared  buff/cache   available
+Mem:           5.8Gi       384Mi       4.0Gi       5.3Mi       1.6Gi       5.4Gi
+Swap:          4.0Gi          0B       4.0Gi
+mpirun (Open MPI) 4.1.6
+100.80.103.39
+# --- exit status: 0
