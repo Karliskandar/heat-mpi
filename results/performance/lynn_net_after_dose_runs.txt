@@ -1,0 +1,3 @@
+pong from heat-karl (100.121.135.42) via DERP(par) in 103ms
+pong from heat-karl (100.121.135.42) via DERP(par) in 105ms
+pong from heat-karl (100.121.135.42) via DERP(par) in 106ms
