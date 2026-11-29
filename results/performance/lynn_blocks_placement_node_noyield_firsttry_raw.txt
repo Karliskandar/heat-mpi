@@ -1,0 +1,56 @@
+### mpirun --hostfile results/cluster/lynn_hostfile_lea_first.txt --map-by node --mca oob_tcp_if_include tailscale0 --mca btl_tcp_if_include tailscale0 --mca btl tcp,self -np 4 /home/mpi/heat-mpi/build/heat_blocks --case 2 --N 512 --r 0.2 --steps 50  (repeat 1, 2026-11-29T13:03:50)
+decomp=blocks P=4 case=2 N=512 r=0.2 steps=50 t_final=3.81469726562e-05 t_total=11.116100279 t_comp=0.014516429 t_comm=11.114067666 py=2 px=2
+
+### mpirun --hostfile results/cluster/lynn_hostfile_lea_first.txt --map-by node --mca oob_tcp_if_include tailscale0 --mca btl_tcp_if_include tailscale0 --mca btl tcp,self -np 4 /home/mpi/heat-mpi/build/heat_blocks --case 2 --N 512 --r 0.2 --steps 50  (repeat 2, 2026-11-29T13:04:06)
+decomp=blocks P=4 case=2 N=512 r=0.2 steps=50 t_final=3.81469726562e-05 t_total=10.52898012 t_comp=0.014242707 t_comm=10.526991716 py=2 px=2
+
+### mpirun --hostfile results/cluster/lynn_hostfile_lea_first.txt --map-by node --mca oob_tcp_if_include tailscale0 --mca btl_tcp_if_include tailscale0 --mca btl tcp,self -np 4 /home/mpi/heat-mpi/build/heat_blocks --case 2 --N 512 --r 0.2 --steps 50  (repeat 3, 2026-11-29T13:04:22)
+decomp=blocks P=4 case=2 N=512 r=0.2 steps=50 t_final=3.81469726562e-05 t_total=11.019138475 t_comp=0.014218848 t_comm=11.016977362 py=2 px=2
+
+### mpirun --hostfile results/cluster/lynn_hostfile_lea_first.txt --map-by node --mca oob_tcp_if_include tailscale0 --mca btl_tcp_if_include tailscale0 --mca btl tcp,self -np 8 /home/mpi/heat-mpi/build/heat_blocks --case 2 --N 512 --r 0.2 --steps 50  (repeat 1, 2026-11-29T13:12:53)
+--------------------------------------------------------------------------
+ORTE has lost communication with a remote daemon.
+
+  HNP daemon   : [[51155,0],0] on node heat-lynn
+  Remote daemon: [[51155,0],1] on node heat-lea
+
+This is usually due to either a failure of the TCP network
+connection to the node, or possibly an internal failure of
+the daemon itself. We cannot recover from this failure, and
+therefore will terminate the job.
+--------------------------------------------------------------------------
+
+### mpirun --hostfile results/cluster/lynn_hostfile_lea_first.txt --map-by node --mca oob_tcp_if_include tailscale0 --mca btl_tcp_if_include tailscale0 --mca btl tcp,self -np 8 /home/mpi/heat-mpi/build/heat_blocks --case 2 --N 512 --r 0.2 --steps 50  (repeat 1, 2026-11-29T14:24:57)
+decomp=blocks P=8 case=2 N=512 r=0.2 steps=50 t_final=3.81469726562e-05 t_total=324.192415773 t_comp=0.0355192779999 t_comm=324.186006415 py=4 px=2
+
+### mpirun --hostfile results/cluster/lynn_hostfile_lea_first.txt --map-by node --mca oob_tcp_if_include tailscale0 --mca btl_tcp_if_include tailscale0 --mca btl tcp,self -np 8 /home/mpi/heat-mpi/build/heat_blocks --case 2 --N 512 --r 0.2 --steps 50  (repeat 2, 2026-11-29T14:25:09)
+decomp=blocks P=8 case=2 N=512 r=0.2 steps=50 t_final=3.81469726562e-05 t_total=7.892250387 t_comp=0.032592317 t_comm=7.891325737 py=4 px=2
+
+### mpirun --hostfile results/cluster/lynn_hostfile_lea_first.txt --map-by node --mca oob_tcp_if_include tailscale0 --mca btl_tcp_if_include tailscale0 --mca btl tcp,self -np 8 /home/mpi/heat-mpi/build/heat_blocks --case 2 --N 512 --r 0.2 --steps 50  (repeat 3, 2026-11-29T14:25:20)
+decomp=blocks P=8 case=2 N=512 r=0.2 steps=50 t_final=3.81469726562e-05 t_total=6.498255447 t_comp=0.032781858 t_comm=6.497326333 py=4 px=2
+
+### mpirun --hostfile results/cluster/lynn_hostfile_lea_first.txt --map-by node --mca oob_tcp_if_include tailscale0 --mca btl_tcp_if_include tailscale0 --mca btl tcp,self -np 4 /home/mpi/heat-mpi/build/heat_blocks --case 2 --N 2048 --r 0.2 --steps 50  (repeat 1, 2026-11-29T14:25:30)
+decomp=blocks P=4 case=2 N=2048 r=0.2 steps=50 t_final=2.38418579102e-06 t_total=5.866747212 t_comp=0.237187543 t_comm=5.837576877 py=2 px=2
+
+### mpirun --hostfile results/cluster/lynn_hostfile_lea_first.txt --map-by node --mca oob_tcp_if_include tailscale0 --mca btl_tcp_if_include tailscale0 --mca btl tcp,self -np 4 /home/mpi/heat-mpi/build/heat_blocks --case 2 --N 2048 --r 0.2 --steps 50  (repeat 2, 2026-11-29T14:25:38)
+decomp=blocks P=4 case=2 N=2048 r=0.2 steps=50 t_final=2.38418579102e-06 t_total=5.681177916 t_comp=0.249908168 t_comm=5.652029786 py=2 px=2
+
+### mpirun --hostfile results/cluster/lynn_hostfile_lea_first.txt --map-by node --mca oob_tcp_if_include tailscale0 --mca btl_tcp_if_include tailscale0 --mca btl tcp,self -np 4 /home/mpi/heat-mpi/build/heat_blocks --case 2 --N 2048 --r 0.2 --steps 50  (repeat 3, 2026-11-29T14:25:47)
+decomp=blocks P=4 case=2 N=2048 r=0.2 steps=50 t_final=2.38418579102e-06 t_total=6.173712722 t_comp=0.233401792 t_comm=6.105312588 py=2 px=2
+
+### mpirun --hostfile results/cluster/lynn_hostfile_lea_first.txt --map-by node --mca oob_tcp_if_include tailscale0 --mca btl_tcp_if_include tailscale0 --mca btl tcp,self -np 8 /home/mpi/heat-mpi/build/heat_blocks --case 2 --N 2048 --r 0.2 --steps 50  (repeat 1, 2026-11-29T14:45:43)
+--------------------------------------------------------------------------
+ORTE has lost communication with a remote daemon.
+
+  HNP daemon   : [[51614,0],0] on node heat-lynn
+  Remote daemon: [[51614,0],1] on node heat-lea
+
+This is usually due to either a failure of the TCP network
+connection to the node, or possibly an internal failure of
+the daemon itself. We cannot recover from this failure, and
+therefore will terminate the job.
+--------------------------------------------------------------------------
+
+### mpirun --hostfile results/cluster/lynn_hostfile_lea_first.txt --map-by node --mca oob_tcp_if_include tailscale0 --mca btl_tcp_if_include tailscale0 --mca btl tcp,self -np 8 /home/mpi/heat-mpi/build/heat_blocks --case 2 --N 512 --r 0.2 --steps 50  (repeat 1, 2026-11-29T16:02:55)
+decomp=blocks P=8 case=2 N=512 r=0.2 steps=50 t_final=3.81469726562e-05 t_total=17.947270498 t_comp=0.00561132500001 t_comm=17.945278225 py=4 px=2
+
