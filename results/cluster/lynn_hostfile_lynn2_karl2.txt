@@ -1,0 +1,2 @@
+heat-lynn slots=2
+heat-karl slots=2
