@@ -1,0 +1,3 @@
+Prediction before dose-response runs (strips, N=8192, node placement, seconds/50 steps)
+Shared-link hypothesis: time ~ 8.2 s x crossing links: P2 ~8, P3 ~16, P4 24.6 (have), P5 ~33, P6 33.2 (have)
+Per-rank model: roughly flat ~15 s for P>=3

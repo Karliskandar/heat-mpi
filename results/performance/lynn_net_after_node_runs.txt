@@ -1,0 +1,5 @@
+pong from heat-lea (100.121.135.101) via DERP(fra) in 472ms
+pong from heat-lea (100.121.135.101) via DERP(fra) in 191ms
+pong from heat-lea (100.121.135.101) via DERP(fra) in 164ms
+pong from heat-lea (100.121.135.101) via DERP(fra) in 386ms
+pong from heat-lea (100.121.135.101) via DERP(fra) in 282ms

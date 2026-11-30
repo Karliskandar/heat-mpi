@@ -1,0 +1,18 @@
+### mpirun --hostfile results/cluster/lynn_hostfile_lynn_karl.txt --map-by node --mca mpi_yield_when_idle 1 --mca oob_tcp_if_include tailscale0 --mca btl_tcp_if_include tailscale0 --mca pml ob1 --mca btl self,vader,tcp -np 4 /home/mpi/heat-mpi/build/heat_strips --case 2 --N 2048 --r 0.2 --steps 50  (repeat 1, 2026-11-29T21:17:39)
+decomp=strips P=4 case=2 N=2048 r=0.2 steps=50 t_final=2.38418579102e-06 t_total=7.858717181 t_comp=0.099973895 t_comm=7.830912833
+
+### mpirun --hostfile results/cluster/lynn_hostfile_lynn_karl.txt --map-by node --mca mpi_yield_when_idle 1 --mca oob_tcp_if_include tailscale0 --mca btl_tcp_if_include tailscale0 --mca pml ob1 --mca btl self,vader,tcp -np 4 /home/mpi/heat-mpi/build/heat_strips --case 2 --N 2048 --r 0.2 --steps 50  (repeat 2, 2026-11-29T21:17:45)
+decomp=strips P=4 case=2 N=2048 r=0.2 steps=50 t_final=2.38418579102e-06 t_total=5.472251765 t_comp=0.115377681 t_comm=5.442967624
+
+### mpirun --hostfile results/cluster/lynn_hostfile_lynn_karl.txt --map-by node --mca mpi_yield_when_idle 1 --mca oob_tcp_if_include tailscale0 --mca btl_tcp_if_include tailscale0 --mca pml ob1 --mca btl self,vader,tcp -np 4 /home/mpi/heat-mpi/build/heat_strips --case 2 --N 2048 --r 0.2 --steps 50  (repeat 3, 2026-11-29T21:17:52)
+decomp=strips P=4 case=2 N=2048 r=0.2 steps=50 t_final=2.38418579102e-06 t_total=6.183849084 t_comp=0.100581795 t_comm=6.145237135
+
+### mpirun --hostfile results/cluster/lynn_hostfile_lynn_karl.txt --map-by node --mca mpi_yield_when_idle 1 --mca oob_tcp_if_include tailscale0 --mca btl_tcp_if_include tailscale0 --mca pml ob1 --mca btl self,vader,tcp -np 4 /home/mpi/heat-mpi/build/heat_strips --case 2 --N 8192 --r 0.2 --steps 50  (repeat 1, 2026-11-29T21:18:24)
+decomp=strips P=4 case=2 N=8192 r=0.2 steps=50 t_final=1.49011611938e-07 t_total=30.336943941 t_comp=1.044934907 t_comm=29.914133487
+
+### mpirun --hostfile results/cluster/lynn_hostfile_lynn_karl.txt --map-by node --mca mpi_yield_when_idle 1 --mca oob_tcp_if_include tailscale0 --mca btl_tcp_if_include tailscale0 --mca pml ob1 --mca btl self,vader,tcp -np 4 /home/mpi/heat-mpi/build/heat_strips --case 2 --N 8192 --r 0.2 --steps 50  (repeat 2, 2026-11-29T21:18:53)
+decomp=strips P=4 case=2 N=8192 r=0.2 steps=50 t_final=1.49011611938e-07 t_total=27.719516122 t_comp=0.973277544 t_comm=27.297313335
+
+### mpirun --hostfile results/cluster/lynn_hostfile_lynn_karl.txt --map-by node --mca mpi_yield_when_idle 1 --mca oob_tcp_if_include tailscale0 --mca btl_tcp_if_include tailscale0 --mca pml ob1 --mca btl self,vader,tcp -np 4 /home/mpi/heat-mpi/build/heat_strips --case 2 --N 8192 --r 0.2 --steps 50  (repeat 3, 2026-11-29T21:19:21)
+decomp=strips P=4 case=2 N=8192 r=0.2 steps=50 t_final=1.49011611938e-07 t_total=27.470675812 t_comp=1.05479259 t_comm=27.035489275
+

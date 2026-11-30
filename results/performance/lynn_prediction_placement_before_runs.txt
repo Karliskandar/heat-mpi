@@ -1,0 +1,1 @@
+Prediction before placement test (P=4, N=8192): strips contiguous (1 crossing link) much faster than strips alternating (3 links); blocks unchanged between placements (same crossing bytes); strips contiguous close to blocks (same total crossing bytes ~65 kB/step).

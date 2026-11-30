@@ -1,0 +1,27 @@
+N values: [512, 2048, 8192]  P values: [4, 6]
+
+layout place P N time_s comm_share (strips/blocks time ratio for blocks rows)
+blocks node 4   512    3.76 0.9995  x0.51
+strips node 4   512    1.91 0.9991
+blocks node 4  2048    4.68 0.9939  x1.36
+strips node 4  2048    6.38 0.9904
+blocks node 4  8192   13.63 0.9668  x1.81
+strips node 4  8192   24.62 0.9826
+blocks node 6   512    1.88 0.9994  x1.87
+strips node 6   512    3.51 0.9996
+blocks node 6  2048    4.36 0.9951  x1.90
+strips node 6  2048    8.26 0.9969
+blocks node 6  8192   14.05 0.9774  x2.36
+strips node 6  8192   33.22 0.9887
+blocks slot 4   512    0.00 0.1373  x1.02
+strips slot 4   512    0.00 0.1345
+blocks slot 4  2048    0.04 0.0857  x1.01
+strips slot 4  2048    0.04 0.0408
+blocks slot 4  8192    0.56 0.0432  x0.90
+strips slot 4  8192    0.50 0.0364
+blocks slot 6   512    2.04 0.9995  x0.86
+strips slot 6   512    1.75 0.9993
+blocks slot 6  2048    4.49 0.9952  x1.12
+strips slot 6  2048    5.02 0.9958
+blocks slot 6  8192   12.84 0.9711  x1.51
+strips slot 6  8192   19.41 0.9829

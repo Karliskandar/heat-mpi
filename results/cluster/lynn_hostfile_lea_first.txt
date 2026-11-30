@@ -1,0 +1,3 @@
+heat-lea slots=4
+heat-karl slots=2
+heat-lynn slots=4
