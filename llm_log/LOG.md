@@ -54,3 +54,66 @@ Distributed execution and inter-machine measurements remain pending.
 - Scope: 2D block decomposition and tests, cluster and network measurements (heat-lynn, heat-karl, heat-lea), two-VM and three-VM performance studies, performance model, plots, README and testing plan updates, and the report sections.
 - Files created or modified: `src/heat_blocks.cpp`, `src/block_grid.hpp`, `scripts/plot_3vm.py`, `scripts/plot_2vm_compare.py`, `README.md`, `docs/testing_plan.md`, `results/blocks/`, `results/performance/`, `results/network/`, `results/cluster/`.
 - Full verbatim transcripts: pending manual export into `llm_log/` Full transcripts: llm_log/lynn_chat_0*.md
+
+## Member 2 — Experimental validation and final integration
+
+- **Period:** 28–30 November 2026
+- **Team member:** Lea Matta
+- **AI tool:** ChatGPT (GPT-6.2)
+- **Scope:** Distributed MPI validation, network characterization, performance analysis, experimental reproducibility and project documentation.
+
+### AI-assisted activities
+
+- Prepared and reviewed MPI execution commands and experimental scripts.
+- Assisted with strong scaling, weak scaling and process placement experiments.
+- Assisted with pairwise MPI ping-pong measurements and estimation of communication parameters.
+- Diagnosed SSH connectivity issues, interrupted experiments and virtual machine kernel lockups.
+- Developed checkpoint-based execution procedures to preserve completed measurements.
+- Assisted with statistical analysis, CSV generation and scientific visualizations.
+- Consolidated experimental evidence and updated the collaborative final report.
+
+### Experimental execution and validation
+
+Experiments were executed by Member 2 on the local virtual machine and the shared three-machine MPI cluster.
+
+The final experimental batches produced:
+
+- 12 successful additional distributed correctness tests with bit-for-bit agreement against the serial reference.
+- 54 network measurements covering all three inter-machine connections.
+- 12 completed distributed 1D performance measurements.
+- 9 completed local serial baseline measurements.
+- Reproducible statistical summaries and scientific figures.
+
+Raw measurements, execution scripts, comparison results and diagnostic logs were retained. Archive integrity was verified using SHA-256 checksums.
+
+### Technical decisions and limitations
+
+- Reduced the local virtual machine allocation from eight to four virtual CPUs following recurrent kernel lockups.
+- Preserved successful measurements from interrupted experiments.
+- Excluded incomplete datasets from analyses requiring complete measurement series.
+- Limited additional large-message and large-grid experiments because of infrastructure instability.
+- Distinguished measured results from theoretical predictions.
+- Preserved original numerical measurements while removing private network identifiers from published evidence.
+
+### Repository traceability
+
+- PR #1: MPI strip decomposition and distributed cluster validation.
+- PR #12: 1D scaling, process placement, network characterization, distributed correctness and serial baseline evidence.
+- PR #11: Collaborative final report.
+
+Relevant files and directories include:
+
+- `src/heat_strips.cpp`
+- `src/strip_grid.hpp`
+- `src/mpi_pingpong_quick.cpp`
+- `scripts/`
+- `results/network/`
+- `results/performance/`
+- `results/strips/`
+- `docs/final_report.md`
+
+The AI-assisted scripts and analysis were checked against actual experimental outputs before integration into the repository.
+
+### Transcript status
+
+This entry summarizes the AI-assisted activities and their validation. The complete conversation transcript remains to be exported and archived separately.
