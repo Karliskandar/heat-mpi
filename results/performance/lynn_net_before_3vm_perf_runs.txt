@@ -1,0 +1,2 @@
+pong from heat-karl (100.121.135.42) via 77.235.156.28:60614 in 9ms
+pong from heat-lea (100.121.135.101) via 185.76.178.246:36411 in 99ms
