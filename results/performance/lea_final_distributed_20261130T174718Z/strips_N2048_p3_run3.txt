@@ -1,0 +1,43 @@
+ Data for JOB [37661,1] offset 0 Total slots allocated 3
+
+ ========================   JOB MAP   ========================
+
+ Data for node: heat-lea        Num slots: 1    Max slots: 0    Num procs: 1
+        Process OMPI jobid: [37661,1] App: 0 Process rank: 0 Bound: N/A
+
+ Data for node: heat-karl       Num slots: 1    Max slots: 0    Num procs: 1
+        Process OMPI jobid: [37661,1] App: 0 Process rank: 1 Bound: N/A
+
+ Data for node: heat-lynn       Num slots: 1    Max slots: 0    Num procs: 1
+        Process OMPI jobid: [37661,1] App: 0 Process rank: 2 Bound: N/A
+
+ =============================================================
+ Data for JOB [37661,1] offset 0 Total slots allocated 3
+
+ ========================   JOB MAP   ========================
+
+ Data for node: heat-lea        Num slots: 1    Max slots: 0    Num procs: 1
+        Process OMPI jobid: [37661,1] App: 0 Process rank: 0 Bound: N/A
+
+ Data for node: heat-karl       Num slots: 1    Max slots: 0    Num procs: 1
+        Process OMPI jobid: [37661,1] App: 0 Process rank: 1 Bound: N/A
+
+ Data for node: heat-lynn       Num slots: 1    Max slots: 0    Num procs: 1
+        Process OMPI jobid: [37661,1] App: 0 Process rank: 2 Bound: N/A
+
+ =============================================================
+ Data for JOB [37661,1] offset 0 Total slots allocated 3
+
+ ========================   JOB MAP   ========================
+
+ Data for node: heat-lea        Num slots: 1    Max slots: 0    Num procs: 1
+        Process OMPI jobid: [37661,1] App: 0 Process rank: 0 Bound: N/A
+
+ Data for node: heat-karl       Num slots: 1    Max slots: 0    Num procs: 1
+        Process OMPI jobid: [37661,1] App: 0 Process rank: 1 Bound: N/A
+
+ Data for node: heat-lynn       Num slots: 1    Max slots: 0    Num procs: 1
+        Process OMPI jobid: [37661,1] App: 0 Process rank: 2 Bound: N/A
+
+ =============================================================
+decomp=strips P=3 case=2 N=2048 r=0.2 steps=50 t_final=2.38418579102e-06 t_total=11.459875324 t_comp=0.285887615 t_comm=11.334828952

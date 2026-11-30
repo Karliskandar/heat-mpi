@@ -1,0 +1,1 @@
+decomp=serial P=1 case=1 N=17 r=0.2 steps=10 t_final=0.00692041522491 t_comp=1.373e-06 t_comm=0

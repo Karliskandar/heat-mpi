@@ -1,0 +1,4 @@
+heat-lea -
+heat-karl active; direct [endpoint redacted] tx 29045496 rx 28691696
+heat-lynn active; direct [endpoint redacted] tx 28789824 rx 28604256
+macbook-pro -

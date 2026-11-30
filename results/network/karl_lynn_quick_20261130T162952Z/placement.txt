@@ -1,0 +1,35 @@
+ Data for JOB [39194,1] offset 0 Total slots allocated 6
+
+ ========================   JOB MAP   ========================
+
+ Data for node: heat-karl       Num slots: 1    Max slots: 0    Num procs: 1
+        Process OMPI jobid: [39194,1] App: 0 Process rank: 0 Bound: N/A
+
+ Data for node: heat-lynn       Num slots: 1    Max slots: 0    Num procs: 1
+        Process OMPI jobid: [39194,1] App: 0 Process rank: 1 Bound: N/A
+
+ =============================================================
+ Data for JOB [39194,1] offset 0 Total slots allocated 6
+
+ ========================   JOB MAP   ========================
+
+ Data for node: heat-karl       Num slots: 1    Max slots: 0    Num procs: 1
+        Process OMPI jobid: [39194,1] App: 0 Process rank: 0 Bound: N/A
+
+ Data for node: heat-lynn       Num slots: 1    Max slots: 0    Num procs: 1
+        Process OMPI jobid: [39194,1] App: 0 Process rank: 1 Bound: N/A
+
+ =============================================================
+heat-karl
+ Data for JOB [39194,1] offset 0 Total slots allocated 6
+
+ ========================   JOB MAP   ========================
+
+ Data for node: heat-karl       Num slots: 1    Max slots: 0    Num procs: 1
+        Process OMPI jobid: [39194,1] App: 0 Process rank: 0 Bound: N/A
+
+ Data for node: heat-lynn       Num slots: 1    Max slots: 0    Num procs: 1
+        Process OMPI jobid: [39194,1] App: 0 Process rank: 1 Bound: N/A
+
+ =============================================================
+heat-lynn

@@ -1,0 +1,46 @@
+ Data for JOB [39306,1] offset 0 Total slots allocated 6
+
+ ========================   JOB MAP   ========================
+
+ Data for node: heat-lea        Num slots: 2    Max slots: 0    Num procs: 2
+        Process OMPI jobid: [39306,1] App: 0 Process rank: 0 Bound: N/A
+        Process OMPI jobid: [39306,1] App: 0 Process rank: 3 Bound: N/A
+
+ Data for node: heat-karl       Num slots: 2    Max slots: 0    Num procs: 1
+        Process OMPI jobid: [39306,1] App: 0 Process rank: 1 Bound: N/A
+
+ Data for node: heat-lynn       Num slots: 2    Max slots: 0    Num procs: 1
+        Process OMPI jobid: [39306,1] App: 0 Process rank: 2 Bound: N/A
+
+ =============================================================
+ Data for JOB [39306,1] offset 0 Total slots allocated 6
+
+ ========================   JOB MAP   ========================
+
+ Data for node: heat-lea        Num slots: 2    Max slots: 0    Num procs: 2
+        Process OMPI jobid: [39306,1] App: 0 Process rank: 0 Bound: N/A
+        Process OMPI jobid: [39306,1] App: 0 Process rank: 3 Bound: N/A
+
+ Data for node: heat-karl       Num slots: 2    Max slots: 0    Num procs: 1
+        Process OMPI jobid: [39306,1] App: 0 Process rank: 1 Bound: N/A
+
+ Data for node: heat-lynn       Num slots: 2    Max slots: 0    Num procs: 1
+        Process OMPI jobid: [39306,1] App: 0 Process rank: 2 Bound: N/A
+
+ =============================================================
+ Data for JOB [39306,1] offset 0 Total slots allocated 6
+
+ ========================   JOB MAP   ========================
+
+ Data for node: heat-lea        Num slots: 2    Max slots: 0    Num procs: 2
+        Process OMPI jobid: [39306,1] App: 0 Process rank: 0 Bound: N/A
+        Process OMPI jobid: [39306,1] App: 0 Process rank: 3 Bound: N/A
+
+ Data for node: heat-karl       Num slots: 2    Max slots: 0    Num procs: 1
+        Process OMPI jobid: [39306,1] App: 0 Process rank: 1 Bound: N/A
+
+ Data for node: heat-lynn       Num slots: 2    Max slots: 0    Num procs: 1
+        Process OMPI jobid: [39306,1] App: 0 Process rank: 2 Bound: N/A
+
+ =============================================================
+decomp=strips P=4 case=V N=8 r=0.2 steps=10 t_final=0.03125 t_total=0.887255666 t_comp=3.0870000001e-06 t_comm=0.887253708 err_inf=0.00614056393672 err_l2=0.00307028196836

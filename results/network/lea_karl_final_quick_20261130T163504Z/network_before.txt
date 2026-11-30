@@ -1,0 +1,4 @@
+heat-lea  heat-lea     [account redacted]      linux  -
+heat-karl   heat-karl    [account redacted]  linux  active; direct [endpoint redacted], tx 103224 rx 105688
+heat-lynn    heat-lynn    [account redacted]      linux  idle, tx 13467296 rx 13186200
+macbook-pro     macbook-pro  [account redacted]      macOS  -

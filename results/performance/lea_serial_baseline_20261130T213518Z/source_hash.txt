@@ -1,0 +1,2 @@
+ee7df690252a6b52b8fc3e430afb7f97df1cb358412374382d5ff82dda75fc3f  src/heat_serial.cpp
+0e3172bdfefa1a0e7da2cb6e1551f6fa995cac21926b38616dde28fc16734cf5  build/heat_serial

@@ -1,0 +1,3 @@
+ee7df690252a6b52b8fc3e430afb7f97df1cb358412374382d5ff82dda75fc3f  src/heat_serial.cpp
+4c3f85e70c099b62de873bdf7ab2d71d5942a5ded94213a2598e90cec40e796d  src/heat_strips.cpp
+9edddb12c7eea51504fef2e8d2f65c737a1717e84e2eefc75f721c3f63e0d491  src/strip_grid.hpp
