@@ -5,7 +5,7 @@ A C++17 project for simulating two-dimensional heat diffusion using an explicit 
 
 The project compares a sequential reference solver with parallel MPI implementations using 1D strip and 2D block decompositions.
 
-**Current status:** The serial solver, numerical verification, stability demonstration, and automated serial tests are implemented. Distributed MPI decompositions and multi-machine performance experiments are being developed by the team.
+**Current status:** Serial, 1D MPI strips and 2D MPI blocks are implemented and validated for the tested configurations. Experimental evidence is integrated in PRs #12–14; the full team report is merged in PR #11. Required coverage limitations and final submission checks remain documented.
 
 ## 1. Numerical Model
 
@@ -78,7 +78,7 @@ For distributed MPI experiments:
 - SSH connectivity between participating machines
 - Tailscale connectivity for the remote cluster
 
-The MPI cluster configuration and distributed executables are still being integrated.
+The cluster and distributed executables have been validated on three heterogeneous Ubuntu VMs. Current allocations: heat-lea 4 vCPUs, heat-karl 2, heat-lynn 4; historical runs used different allocations.
 
 ## 4. Building the Project
 
@@ -98,6 +98,7 @@ Currently configured CMake executables:
 
 - `build/heat_serial`
 - `build/heat_stability_demo`
+- With MPI installed: `build/heat_strips`, `build/heat_blocks`, `build/hello_mpi`, `build/mpi_pingpong`
 
 The build uses C++17 with `-O2` and `-ffp-contract=off`.
 
@@ -145,7 +146,7 @@ For this Case V example:
 
 The current serial interface supports `--steps`. A `--T` option is not yet implemented.
 
-The serial executable accepts `--decomp serial`; MPI decompositions will use their own implementations once integrated.
+The serial executable accepts `--decomp serial`; MPI decompositions use their own executables.
 
 ## 6. Machine-Readable Summary
 
@@ -272,7 +273,13 @@ heat-mpi/
 ├── src/
 │   ├── heat_serial.cpp
 │   ├── heat_stability_demo.cpp
-│   └── hello_mpi.cpp
+│   ├── hello_mpi.cpp
+│   ├── heat_strips.cpp
+│   ├── strip_grid.hpp
+│   ├── heat_blocks.cpp
+│   ├── block_grid.hpp
+│   ├── mpi_pingpong.cpp
+│   └── mpi_pingpong_quick.cpp
 ├── scripts/
 │   ├── check_second_derivative.py
 │   ├── plot_convergence.py
@@ -299,7 +306,7 @@ The team integration conventions are documented in:
 
     docs/integration_contract.md
 
-The project is under active development as part of the Parallel Programming coursework.
+The project was developed as part of the Parallel Programming coursework. The merged report is a review candidate for final submission.
 
 ## 2D block decomposition (Member 3)
 
@@ -308,14 +315,14 @@ The project is under active development as part of the Parallel Programming cour
 Design, tests and the corner-ghost answer: [docs/member3_blocks.md](docs/member3_blocks.md).
 ## Member 2 — MPI strips and network tools
 
-The proposed Member 2 implementation adds `heat_strips`, `hello_mpi` and `mpi_pingpong` CMake targets when MPI is available. Install `openmpi-bin` and `libopenmpi-dev` before configuring the project. See [Member 2 setup and verification](docs/member2_setup.md) for local/cluster commands, CLI, halo debugging, correctness checks and network benchmarks. Local MPI verification passed 48/48 correctness tests under WSL2, and the strips code was also validated on the three-VM cluster (see `results/member2/`).
+The merged Member 2 implementation adds `heat_strips`, `hello_mpi` and `mpi_pingpong` CMake targets when MPI is available. Install `openmpi-bin` and `libopenmpi-dev` before configuring the project. See [Member 2 setup and verification](docs/member2_setup.md) for local/cluster commands, CLI, halo debugging, correctness checks and network benchmarks. Local MPI verification passed 48/48 correctness tests under WSL2, and the strips code was also validated on the three-VM cluster (see `results/member2/`).
 
 
 ## Running on the cluster (Open MPI over Tailscale)
 
 Every VM builds its own executable from the same sources:
 
-    cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j
+    cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j2
 
 Example hostfile (`results/cluster/lynn_hostfile_lynn_karl_lea.txt`; `slots` = number of ranks allowed on that VM, equal to its vCPU count):
 
@@ -372,3 +379,16 @@ Example correctness run:
 `results/serial`, `results/strips`, `results/blocks`: correctness and numerical results.
 `results/performance`: timings, model predictions and plots. `results/network`: ping-pong data and fits.
 `results/cluster`: hostfiles, placement and launch evidence. `llm_log/`: AI interaction log.
+
+## Final evidence and reproduction
+
+- [Full team report](docs/final_report.md)
+- [Shared testing tracker](docs/testing_plan.md)
+- [Member 2 final distributed results and reproduction instructions](results/performance/lea_final_summary/README.md)
+- [Member 2 serial baseline](results/performance/lea_serial_baseline_20261130T213518Z/README.md)
+- [Member 2 quick ping-pong analysis](results/network/lea_pingpong_quick/README.md)
+- [AI activity log](llm_log/LOG.md)
+
+Final Member 2 batches: 12/12 additional distributed bitwise correctness checks; 12/12 distributed performance runs; 54/54 pairwise message-size measurements across all three links (8 B–1 MiB); 9/9 selected serial baseline runs. Lynn's 2D and comparative results are integrated in PRs #13–14. Historical and final datasets must remain distinguishable.
+
+**Limitations:** The required full 16 MiB sweep, all-slot scaling coverage and full serial baselines on every VM are not established. Large-message and large-grid attempts encountered recurrent guest kernel stalls; the cause is not established. Preserve failed attempts and do not infer missing measurements. Local and remote timings, serial computation and MPI total timings, and direct/relay network sessions are not interchangeable. Full verbatim AI transcripts and final team sign-off remain separate submission checks.
