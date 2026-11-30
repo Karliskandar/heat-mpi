@@ -1,0 +1,2 @@
+label,P,N,steps,repeats,t_total,t_comp,t_comm,comm_share,time_per_step,py,px,when
+heat_strips_3vm_node,6,512,50,3,4.641931387,0.00474096099991,4.640575933,0.9997079978381853,0.09283862774,,,2026-11-29T23:01:49
