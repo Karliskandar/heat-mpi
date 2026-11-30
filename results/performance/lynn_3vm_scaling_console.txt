@@ -1,0 +1,32 @@
+nohup: ignoring input
+blocks N=512 P=1: total=0.0121037s comp=0.0120944s comm=5.291e-06s share=0.00
+blocks N=512 P=2: total=3.62726s comp=0.0305792s comm=3.62301s share=1.00
+blocks N=512 P=3: total=8.86018s comp=0.0336769s comm=8.83678s share=1.00
+blocks N=512 P=4: total=7.59665s comp=0.0179626s comm=7.59492s share=1.00
+blocks N=512 P=6: total=13.112s comp=0.0170029s comm=13.1105s share=1.00
+blocks N=2048 P=1: total=0.111053s comp=0.111041s comm=8.25e-06s share=0.00
+blocks N=2048 P=2: total=15.1475s comp=0.445797s comm=15.0907s share=1.00
+blocks N=2048 P=3: total=20.6538s comp=0.276681s comm=20.5767s share=1.00
+blocks N=2048 P=4: total=17.5358s comp=0.233332s comm=17.4994s share=1.00
+blocks N=2048 P=6: total=27.783s comp=0.224712s comm=27.7357s share=1.00
+blocks N=8192 P=1: total=1.63139s comp=1.63135s comm=2.7125e-05s share=0.00
+blocks N=8192 P=2: total=72.132s comp=6.69707s comm=71.2946s share=0.99
+blocks N=8192 P=3: total=75.8438s comp=4.09722s comm=74.6344s share=0.98
+blocks N=8192 P=4: total=48.8905s comp=3.54693s comm=48.3894s share=0.99
+blocks N=8192 P=6: total=47.5201s comp=3.00583s comm=46.9643s share=0.99
+strips N=512 P=1: total=0.0114423s comp=0.0114348s comm=3.957e-06s share=0.00
+strips N=512 P=2: total=3.22283s comp=0.0298481s comm=3.2177s share=1.00
+strips N=512 P=3: total=14.6021s comp=0.0271161s comm=14.5838s share=1.00
+strips N=512 P=4: total=9.5529s comp=0.0156493s comm=9.54135s share=1.00
+strips N=512 P=6: total=8.87879s comp=0.0217696s comm=8.84842s share=1.00
+strips N=2048 P=1: total=0.109782s comp=0.109772s comm=8.04e-06s share=0.00
+strips N=2048 P=2: total=10.4116s comp=0.469249s comm=10.3528s share=0.99
+strips N=2048 P=3: total=23.7406s comp=0.304641s comm=23.4359s share=0.99
+strips N=2048 P=4: total=24.4745s comp=0.225415s comm=24.4025s share=1.00
+strips N=2048 P=6: total=31.4025s comp=0.267844s comm=31.224s share=0.99
+strips N=8192 P=1: total=1.62924s comp=1.62921s comm=1.7457e-05s share=0.00
+strips N=8192 P=2: total=55.0314s comp=6.7454s comm=53.9474s share=0.98
+strips N=8192 P=3: total=95.0699s comp=3.93138s comm=93.5825s share=0.98
+strips N=8192 P=4: total=67.2972s comp=2.93756s comm=66.8505s share=0.99
+strips N=8192 P=6: total=61.5412s comp=2.75327s comm=60.9974s share=0.99
+ALL_DONE
