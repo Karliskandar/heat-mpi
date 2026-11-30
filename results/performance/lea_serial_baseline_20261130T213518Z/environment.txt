@@ -1,0 +1,6 @@
+heat-lea
+4
+               total        used        free      shared  buff/cache   available
+Mem:           5.8Gi       456Mi       5.2Gi       1.1Mi       338Mi       5.3Gi
+Swap:          4.0Gi          0B       4.0Gi
+Linux heat-lea 6.8.0-151-generic #151-Ubuntu SMP PREEMPT_DYNAMIC Wed Nov 11 01:28:36 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
