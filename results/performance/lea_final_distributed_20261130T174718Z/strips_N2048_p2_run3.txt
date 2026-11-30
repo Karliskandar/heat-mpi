@@ -1,0 +1,23 @@
+ Data for JOB [37702,1] offset 0 Total slots allocated 2
+
+ ========================   JOB MAP   ========================
+
+ Data for node: heat-lea        Num slots: 1    Max slots: 0    Num procs: 1
+        Process OMPI jobid: [37702,1] App: 0 Process rank: 0 Bound: N/A
+
+ Data for node: heat-karl       Num slots: 1    Max slots: 0    Num procs: 1
+        Process OMPI jobid: [37702,1] App: 0 Process rank: 1 Bound: N/A
+
+ =============================================================
+ Data for JOB [37702,1] offset 0 Total slots allocated 2
+
+ ========================   JOB MAP   ========================
+
+ Data for node: heat-lea        Num slots: 1    Max slots: 0    Num procs: 1
+        Process OMPI jobid: [37702,1] App: 0 Process rank: 0 Bound: N/A
+
+ Data for node: heat-karl       Num slots: 1    Max slots: 0    Num procs: 1
+        Process OMPI jobid: [37702,1] App: 0 Process rank: 1 Bound: N/A
+
+ =============================================================
+decomp=strips P=2 case=2 N=2048 r=0.2 steps=50 t_final=2.38418579102e-06 t_total=7.478367418 t_comp=0.435043558 t_comm=7.331213599

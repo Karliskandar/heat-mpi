@@ -1,0 +1,1 @@
+6197b75bc978597156febb6687ae87862c35b98397f115d771eef30aba015848  /home/mpi/heat-pingpong-20261130T163504Z/mpi_pingpong_quick.cpp

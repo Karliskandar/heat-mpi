@@ -1,0 +1,23 @@
+ Data for JOB [37530,1] offset 0 Total slots allocated 2
+
+ ========================   JOB MAP   ========================
+
+ Data for node: heat-lea        Num slots: 1    Max slots: 0    Num procs: 1
+        Process OMPI jobid: [37530,1] App: 0 Process rank: 0 Bound: N/A
+
+ Data for node: heat-karl       Num slots: 1    Max slots: 0    Num procs: 1
+        Process OMPI jobid: [37530,1] App: 0 Process rank: 1 Bound: N/A
+
+ =============================================================
+ Data for JOB [37530,1] offset 0 Total slots allocated 2
+
+ ========================   JOB MAP   ========================
+
+ Data for node: heat-lea        Num slots: 1    Max slots: 0    Num procs: 1
+        Process OMPI jobid: [37530,1] App: 0 Process rank: 0 Bound: N/A
+
+ Data for node: heat-karl       Num slots: 1    Max slots: 0    Num procs: 1
+        Process OMPI jobid: [37530,1] App: 0 Process rank: 1 Bound: N/A
+
+ =============================================================
+decomp=strips P=2 case=2 N=8192 r=0.2 steps=50 t_final=1.49011611938e-07 t_total=32.548188241 t_comp=6.785166687 t_comm=30.629100373

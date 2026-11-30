@@ -1,0 +1,13 @@
+PASS case1_N8_P2
+PASS case1_N8_P4
+PASS case1_N17_P2
+PASS case1_N17_P4
+PASS case2_N8_P2
+PASS case2_N8_P4
+PASS case2_N17_P2
+PASS case2_N17_P4
+PASS caseV_N8_P2
+PASS caseV_N8_P4
+PASS caseV_N17_P2
+PASS caseV_N17_P4
+Correctness tests: 12/12 passed
