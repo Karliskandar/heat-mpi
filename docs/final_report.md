@@ -1,29 +1,40 @@
-# Parallel 2D Heat Diffusion with MPI — Final report
-**Working draft — 28 November 2026.** Team review required; not the final PDF. Target: at most 10 pages plus appendices. Source: course project specification §§3–10 and numerical background Tasks 5.2, 6.3, 6.7, 7.2, 8.2. Replace pending entries only with verified evidence. No optional CUDA implementation planned.
+# Parallel 2D Heat Diffusion with MPI over Tailscale
+
+Team report | 30 November 2026 | Review candidate for PR #11
 
 ## A. Cluster and communication
-Three Ubuntu VMs on a private Tailscale network, using Open MPI, SSH public-key authentication and TCP on tailscale0. The participating machines are heat-lea (x86-64, 8 vCPUs, 6 GB RAM, Intel Core Ultra 9 275HX host), heat-karl (x86-64, 2 vCPUs), and heat-lynn (ARM64, 4 vCPUs). Confirm remaining hardware, hypervisor, OS versions and RAM with each owner. Total configured capacity: 14 ranks without oversubscription; a rank is a process, not a physical machine or core. Each architecture builds its own executable from the same sources with C++17, optimization and -ffp-contract=off.
-The 14-rank launch and the 3-rank Allreduce (sum=6) are recorded in [cluster evidence](../results/cluster/) and [Member 2 evidence](../results/member2/allreduce_3nodes.txt). A subsequent six-rank launch (two per VM, sum=21) and solver pilot were observed in terminal output; archive integration pending.
 
-For a message of m bytes, t_msg = t_s + m t_w, where t_s is seconds and t_w is seconds/byte; B = 1/t_w bytes/s. Ping-pong measures half the mean round-trip time, an estimate of one-way time. The required sweep spans 8 B–16 MB on the same VM and between each pair. Distinguish shared memory, direct Tailscale and DERP relay conditions. The local WSL datasets are in [network results](../results/network/). Preliminary Lea–Karl shortened 8 B–1 MiB run yielded t_s=15976.3 microseconds, t_w=5.20691e-6 s/B and B=0.192052 MB/s (decimal); source/evidence upload and network classification pending. Do not treat a shortened sweep or aborted run as the full required benchmark. Preliminary Lea-VM shared-memory fits vary considerably across three runs; keep raw results and document fit range, repetitions, median and spread.
-| Pair/environment | t_s | t_w | Bandwidth | Status |
-|---|---|---|---|---|
-| WSL local | Pending extraction | Pending | Pending | Three saved sweeps |
-| Lea VM local | Pending audited table | Pending | Pending | Three shortened sweeps observed |
-| Karl VM local | Pending | Pending | Pending | Confirm owner evidence |
-| Lynn VM local | Pending | Pending | Pending | Confirm owner evidence |
-| Lea–Karl | 15.9763 ms | 5.20691e-6 s/B | 0.192052 MB/s | Preliminary shortened run only |
-| Lea–Lynn | Pending | Pending | Pending | Confirm owner evidence |
-| Karl–Lynn | Pending | Pending | Pending | Confirm owner evidence |
+Three Ubuntu Server 24.04 LTS guests form an MPI cluster over an encrypted Tailscale overlay. SSH keys allow remote launches; all binaries are built locally from identical sources with C++17, optimization and `-ffp-contract=off`. Open MPI control and TCP data channels use `tailscale0`. The historic 14-rank launch (8+2+4) and three-rank Allreduce (sum=6) validate the cluster setup. Current capacity is 10 slots (4+2+4), not 14. Slots are allocation units; nodes are VMs; MPI ranks are processes. Do not oversubscribe the current VMs.
 
-Record the demo hotspot as a separate network condition, with short verification measurements if available; do not pool it with geographically distributed runs.
+| VM | Architecture / host | vCPU | RAM |
+|---|---|---:|---:|
+| heat-lea | x86-64 / Core Ultra 9 275HX, VirtualBox | 4 (formerly 8) | 6 GB |
+| heat-karl | x86-64 | 2 | 4 GB |
+| heat-lynn | ARM64 / Apple M5, UTM | 4 | 6 GB |
 
-## B. Numerical method and verification
-On the unit square, alpha=1 and h=1/N. There are (N+1)^2 grid nodes and (N-1)^2 interior nodes. The explicit Euler/central-difference update is
-`u_new(i,j) = (1-4r)u(i,j) + r*(u(i-1,j)+u(i+1,j)+u(i,j-1)+u(i,j+1))`,
-where r=alpha*dt/h^2 and dt=r*h^2/alpha. Both buffers hold fixed Dirichlet boundaries; swap after every step rather than modifying the old time level in place. Von Neumann amplification G=1-4r[sin²(theta/2)+sin²(phi/2)], so stability requires 0<r<=1/4. Case 1 has four hot edges; Case 2 hot horizontal edges including corners and cold vertical edges excluding corners. Both begin cold inside. Case V has zero boundaries and sin(pi*x)sin(pi*y) initial interior, with exact solution sin(pi*x)sin(pi*y)exp(-2*pi²*t).
-At T=0.05, r=0.2, the recorded convergence is:
-| N | Steps | Infinity error | L2 error | Observed order |
+Karl's host CPU model and physical Wi-Fi/wired connection details for each session remain to be confirmed. Direct and DERP relay paths occurred at different times; network paths must be read from the corresponding run logs. Early relay evidence is in `results/cluster/lynn_cluster_summary.md`. Do not equate Tailscale ping RTT with MPI startup latency.
+
+Ping-pong uses rank 0 send, rank 1 receive and reply, and half the mean round-trip time. For message size m bytes, T(m)=ts+m tw; bandwidth B=1/tw. The small-message median estimates ts; the slope of a separate large-message regression estimates tw. Its intercept need not equal ts. The common final sweep uses 18 sizes (8 B to 1 MiB) per pair, with six small and four large samples used for the estimates. MB/s is decimal.
+
+| Pair | ts (ms) | tw (s/B) | B (MB/s) | R² |
+|---|---:|---:|---:|---:|
+| Lea–Karl | 21.366 | 2.13638e-6 | 0.468 | 0.9581 |
+| Lea–Lynn | 41.686 | 2.55732e-6 | 0.391 | 0.9722 |
+| Karl–Lynn | 20.328 | 1.91517e-6 | 0.522 | 0.9998 |
+
+Three earlier local heat-lea runs estimated ts=2.350, 0.567 and 0.744 microseconds, B=3272, 11163 and 1861 MB/s, with R²=0.587, 0.306 and 0.866 respectively. These are noisy effective shared-memory rates, not network capacity. WSL runs are separate. Lynn's earlier Karl–Lynn fit (8.425 ms, 0.466 MB/s) is a different session and is retained for the original model. The complete 16 MiB sweep and same-VM measurements on the other two guests are not established by the inspected evidence. Lea–Lynn extra sizes through 8 MiB survived a kernel stall; keep separate, do not invent the missing point.
+
+Evidence: `results/network/lea_pingpong_quick/`, `results/performance/lea_final_summary/final_network_summary.csv`, `results/cluster/`.
+
+## B. Numerical scheme and verification
+
+On the unit square, alpha=1, h=1/N, r=alpha*dt/h². The grid has (N+1)² nodes, of which (N−1)² are interior. The explicit Euler and centered spatial differences give:
+
+u_new(i,j) = (1−4r)u(i,j) + r[u(i−1,j)+u(i+1,j)+u(i,j−1)+u(i,j+1)].
+
+Two time-level arrays keep the old stencil intact; swap pointers after each step. Dirichlet edges remain fixed. Case 1: four hot edges, initially cold interior; tends to uniform 1. Case 2: hot top/bottom including corners, cold left/right excluding corners; tends to a nonuniform steady state. Case V: zero edges, sin(pi*x)sin(pi*y) initial field; exact solution sin(pi*x)sin(pi*y) exp(−2 pi² t). Von Neumann G=1−4r[sin²(theta/2)+sin²(phi/2)], hence 0<r<=1/4; production solvers reject unstable r. Truncation error is O(dt+h²); with fixed r, dt scales as h², so convergence is second order for this smooth test.
+
+| N | Steps | Infinity error | L2 error | Order |
 |---:|---:|---:|---:|---:|
 |16|64|0.00166337|0.000831685|—|
 |32|256|0.000414182|0.000207091|2.00577|
@@ -31,54 +42,111 @@ At T=0.05, r=0.2, the recorded convergence is:
 |128|4096|0.0000258542|0.0000129271|2.00036|
 |256|16384|0.00000646314|0.00000323157|2.00009|
 
-[Raw convergence table](../results/serial/convergence_V_table.csv) and [log-log figure](../results/serial/convergence_V_loglog.png). The observed order is approximately two. With fixed r, halving h quarters dt; error falls by about four. The separate stability experiment at N=64 and 300 steps gives maximum absolute temperature 0.696575 at r=0.25 and 2.53913e6 at r=0.2625, from [raw log](../results/serial/stability_run_log.txt) and [figure](../results/serial/stability_comparison.png). Normal solver rejects unstable r. The stability comparison uses equal steps, not equal physical time.
+Case V uses T=0.05, r=0.2. Halving h reduces the error by approximately four. The separate N=64, 300-step stability demonstration reaches max |u|=0.696575 at r=0.25 versus 2.53913e6 at r=0.2625. This compares equal steps, not equal physical time. Evidence: `results/serial/convergence_V_table.csv`, `convergence_V_loglog.png`, `stability_comparison.png`. Serial reference outputs are little-endian doubles in row-major order with all boundaries included, no header. Separate background solutions PDF is required for all nonoptional tasks (not replaced by this report).
 
-Independent review on 28 November: serial source blob 558f7c3d79cba72ac69834700e8ed402f0feb550 matched the supplied archive; compiled with g++ -std=c++17 -O2 -ffp-contract=off. Archived regression suite passed (reference path adapted to reorganized results). Independent NumPy stencil comparisons passed 27/27 for cases 1/2/V, N=4/8/17, steps=1/2/10, r=0.2, atol=2e-15, rtol=0. All five convergence cases reproduced the recorded error norms. This checks serial numerics, not the current full MPI build or every background task. The serial summary prints t_comp and t_comm=0 but not t_total; use t_comp as loop baseline explicitly or harmonize the field with Karl.
+## C. MPI design and correctness
 
-## C. MPI decompositions and correctness
-Strips: let L=N-1, q=floor(L/P), b=L mod P. Rank k owns n_k=q+[k<b] rows starting at j_k=1+kq+min(k,b). Rank 0 is at the bottom. Local buffers are (n_k+2) by (N+1). Example N=8, P=3: ranks 0/1/2 own global rows 1–3, 4–5, 6–7. Physical ghost boundaries j=0 and j=8 stay fixed; internal ghosts are refreshed before each update. Source: [heat_strips.cpp](../src/heat_strips.cpp), [strip_grid.hpp](../src/strip_grid.hpp).
-```text
-top boundary j=8
-rank 2 : owns 6,7       ghosts 5,8
-rank 1 : owns 4,5       ghosts 3,6
-rank 0 : owns 1,2,3     ghosts 0,4
-bottom boundary j=0
-```
-Two MPI_Sendrecv calls exchange full contiguous rows of N+1 doubles, with MPI_PROC_NULL at physical edges. A blocking send-first chain can stall when buffering is insufficient; in a chain, a blocked send can delay posting the matching receive. Sendrecv allows matching sends/receives to progress without this dependency. MPI_Gatherv collects only owned rows on rank 0 using variable counts/displacements, and physical boundary rows are restored for binary output. MPI_Reduce with MPI_MAX reports the slowest accumulated times for total, compute and communication separately; these maxima need not be additive.
-Blocks: a nonperiodic Cartesian P_x by P_y grid partitions rows and columns, with four ghost edges. MPI_Type_vector describes noncontiguous columns; rows are contiguous. The five-point stencil uses axial neighbours only; diagonal ghost corners are unnecessary. A nine-point stencil would require diagonal information. Add final block implementation details, actual rank maps and verified block results after integration.
-| Correctness check | Evidence | Result |
-|---|---|---|
-| Serial regression | results/serial/reorganization_regression_tests.txt | Passed |
-| Strips WSL, cases 1/2/V, N=5/8/16/17, P=1/2/3/4 | results/member2/mpi_correctness_wsl.txt | 48/48 |
-| Independent Karl local check | results/strips/karl_local_full_correctness.txt | 48/48 reported |
-| Mixed three-VM strips, cases 1/2/V, N=8/17, P=3 | results/member2/mpi_correctness_3nodes.txt | 6/6 bitwise checks passed |
-| Halo debugging | results/member2/halo_debug_3nodes.txt | Recorded |
-| Blocks, local/distributed | Pending audit of Member 3 evidence | Pending |
+Strips split L=N−1 interior rows: q=floor(L/P), b=L mod P; rank k owns q+(k<b) rows starting at 1+kq+min(k,b). Example N=8, P=3: rank 0 owns 1–3 (ghosts 0,4), rank 1 owns 4–5 (ghosts 3,6), rank 2 owns 6–7 (ghosts 5,8). Local buffers have nlocal+2 rows of N+1 doubles. Two matching MPI_Sendrecv calls exchange full rows before each update; physical boundaries use MPI_PROC_NULL. MPI_Gatherv reconstructs owned rows on rank 0, restores physical boundaries, and writes the binary. MPI_Reduce with MPI_MAX obtains the slowest accumulated time for each category.
 
-## D. Performance and model
-Use fixed steps per configuration, three repetitions minimum, median and spread; report execution placement and network conditions. Timings exclude initialization/output. The following observations are preliminary until the corresponding raw evidence is integrated and audited.
-- Local strips, N=512, P=4: median speedup 3.13, efficiency 78.17%; P=8 is slower than P=4. N=1024, P=8: median speedup 3.62, efficiency 45.29%. Baseline is P=1 MPI, not dedicated serial.
-- Distributed strips, P=2 and P=3, N=512 and 1024, 50 steps: three runs per configuration completed. Communication dominated. P=3 median totals approximately 4.793 s (512) and 4.358 s (1024). P=2 medians approximately 4.248 s and 4.683 s. The runs are separate sessions and network conditions can vary.
-- Distributed weak scaling, P=1/2/3, N=257/363/444, 50 steps, three repeats: approximately constant interior workload per rank; median totals approximately 0.003922/3.505/3.665 s. Fixed steps, not fixed physical simulated time.
-- P=6 (two ranks per VM), N=512, 10 steps: pilot total 1.12898 s, max communication 1.12763 s. This is not a three-repeat scaling point.
-- N=2048 placement experiment, P=4/8, node/slot, 50 steps: script completion observed for 12 runs. Raw logs pending integration. For P=4, fill-first puts all ranks on Lea VM; observed node runs >7 s versus fill-first 0.101–0.183 s. Actual mapping and network snapshots must accompany the table.
+Blocks split both dimensions over a nonperiodic Py by Px Cartesian topology. MPI_Dims_create selects shape, MPI_Cart_create builds topology, MPI_Cart_shift returns axial neighbours. Quotient/remainder partitioning handles uneven sizes in both directions. Rows are contiguous; MPI_Type_vector describes a column using a stride equal to the local row length. Four ghost faces are exchanged; rank 0 reconstructs the global field. A five-point stencil does not read diagonal corners, so no corner exchange is needed; a nine-point stencil would need them.
 
-Let c be seconds per interior node update. Approximate per-step computation c*L²/P for homogeneous ranks. For an interior strip, two sends and two receives of N+1 doubles occur per step; model two sequential full-duplex exchange phases as 2(t_s+8(N+1)t_w). For interior square blocks, four sends and four receives of about L/sqrt(P) doubles; approximate four phases as 4(t_s+8L/sqrt(P)t_w). Edge ranks have fewer real neighbours. The formula is a simplified critical-path estimate, not a count of all network messages. If using time per double rather than per byte, multiply fitted t_w by eight. For rectangular P_x by P_y grids use actual local row/column dimensions and map-specific intra/inter-VM costs. Use maximum over ranks for heterogeneous computation; blocking exchange includes waiting for slower ranks. For P=1, omit real halo transport.
-Strips reduce startup phases; blocks reduce boundary length at large P. The communication/computation ratio for strips scales approximately as 2P(t_s+8(N+1)t_w)/(cL²), decreasing with N at fixed P. When t_s is high, strips may win despite larger messages; when bandwidth dominates, blocks can win for sufficiently large process grids. Predict and check P=4/8 at N=512/2048/8192 with actual fitted pairwise parameters, measured computation rates and matching placement. Plot predictions with measurements. For a hypothetical 1-microsecond latency, recompute holding other assumptions fixed. Quantitative crossover remains pending, not inferred from incomplete results.
+Deadlock question (§6.2): a blocking MPI_Send may wait for matching receive when eager buffers are exhausted. With send-first ordering, a chain of ranks can wait for a receive that is not yet posted; a nonperiodic endpoint may allow the chain to drain, so deadlock is not inevitable. A circular dependency would deadlock. Correctly matched MPI_Sendrecv posts both directions of the exchange without relying on eager buffering; matching partners, tags and counts still matter.
 
-Remaining report inputs: per-VM serial rates (N=512/1024/2048/4096/8192), full required strong-scaling sizes and rank counts, placement comparison, local weak scaling, all pairwise network fits, block results, model predictions, communication shares and final figures. For speedup define S=T1/TP; efficiency S/P. State baseline consistently. Since t_comp and t_comm are independent rank maxima, their sum may exceed t_total. Use t_comm/t_total as maximum accumulated exchange time relative to slowest loop, not a decomposition into additive portions.
-Observed variability and kernel soft lockups interrupted some network benchmarks; preserve failed attempts separately, avoid claiming an established root cause. Remote network latency and relay overhead can outweigh CPU speedups. Prefer local ranks or a stable direct link for small grids; larger grids may amortize communication, but crossover requires measurements.
+| Evidence | Result |
+|---|---|
+| Lea local WSL strips, N=5/8/16/17, P=1/2/3/4, cases 1/2/V | 48/48 |
+| Lea mixed cluster strips N=8/17, P=3, cases 1/2/V | 6/6 bitwise |
+| Lea additional distributed strips N=8/17, P=2/4, cases 1/2/V | 12/12 bitwise |
+| Karl independent strips validation | 48/48 + 2 smoke |
+| Lynn local blocks | 60/60 bitwise (tracker) |
+| Lynn 3-VM blocks rerun N=8/17, P=3/6, cases 1/2/V | 12/12 bitwise |
+| Karl independent blocks validation | 13/13 local |
 
-## E. Optional GPU
-Not attempted; focus on mandatory CPU/MPI experiments.
+For the bitwise checks, maximum numerical difference is zero; the tests do not prove correctness for every possible parameter. Halo debug logs and small binary matrices are preserved. See `results/member2/`, `results/strips/lea_distributed_correctness_20261130T160916Z/`, `results/blocks/`, `scripts/run_mpi_tests.py`, `src/heat_strips.cpp`, `src/heat_blocks.cpp`.
 
-## F. Contributions
-Karl (Member 1): numerical background, serial reference, convergence/stability, verification tooling, independent local strip validation and integration coordination. Lea (Member 2): cluster/network coordination, 1D strips, halo exchange, reconstruction, correctness, communication benchmarking and 1D local/distributed performance measurements. Lynn (Member 3): 2D decomposition, corresponding correctness and performance experiments, visualization and comparative modelling coordination. Each member hosts their VM and supports shared tests. The final report and all claims must be reviewed by all three.
+## D. Performance measurements
 
-## Submission and demo gates (editorial checklist; remove from final report)
-- Integrate raw evidence and reproducible scripts; verify same commit and per-architecture executables.
-- Confirm current README documents all executables, hostfile and options.
-- Complete background solutions PDF audit against every mandatory Task.
-- Full LLM transcripts, prompts and responses verbatim, with metadata and file changes, must be appended to llm_log by participants; this draft does not constitute the interaction log.
-- Rehearse Cases 1 and 2 live across all three VMs, show generated heat maps, change N/P, and verify numerical output. Confirm hotspot requirements.
-- Export reviewed report to PDF (maximum 10 pages plus appendices); no PowerPoint required by written specification.
+Use three repetitions and median, note spread, fixed steps within each configuration, r=0.2 for Lea's runs, actual process placement and network session. Timings exclude initialization/output. MPI total, compute and communication are independent rank maxima; their sum need not equal total. Communication share is max accumulated communication / max total, not an additive time breakdown. S=T1/TP and E=S/P; identify serial versus MPI P=1 baseline. Do not mix workloads with different step counts or network states. Fixed steps at different N also imply different physical simulation times.
+
+### Single-VM baseline and local strong scaling
+
+| N | Lea serial median (s), 50 steps | ns/interior node/step |
+|---:|---:|---:|
+|512|0.023108|1.770|
+|1024|0.093716|1.791|
+|2048|0.388836|1.856|
+
+Lea's 9/9 serial runs (Case 2) show approximately quadratic cost at fixed steps. Larger serial configurations 4096 and 8192 were deliberately omitted after recurrent VM stalls. Lynn has five serial sizes (Case 1, different step counts). Karl's complete matched per-VM baseline is not verified. Earlier 8-vCPU Lea local strips, MPI P=1 baseline: N=512 best P=4, S=3.127, E=78.17%; N=1024 best P=8, S=3.623, E=45.29%. P=8 for N=512 degrades to S=2.291. Lynn local tests at P=1–4 show speedups near 3 at P=4 for both decompositions; at N=8192 strips take 0.310 s vs blocks 0.347 s (30 steps). Locality and MPI overhead matter.
+
+### Lea distributed strips, 50 steps, one rank per VM
+
+| N | P | Median total (s) | Min–max (s) | Compute (s) | Comm. (s) |
+|---:|---:|---:|---:|---:|---:|
+|2048|2|7.297|6.906–7.478|0.435|7.153|
+|2048|3|7.261|7.223–11.460|0.292|7.155|
+|8192|2|32.548|25.841–46.290|6.785|30.629|
+|8192|3|32.107|27.975–33.606|4.412|31.328|
+
+Twelve completed runs; computation decreases as ranks increase, but communication dominates, and median total differences are smaller than run variability. The ratios of median communication to median total are about 94–99%, not per-run share averages. Earlier N=512 medians P=1/2/3 were 0.00748/4.248/4.793 s; N=1024: 0.03570/4.683/4.358 s. These are earlier configurations, not controlled comparisons with later runs.
+
+### Placement and weak scaling
+
+| N | P=4 node / slot (s) | P=8 node / slot (s) |
+|---:|---:|---:|
+|512|4.301 / 0.00732|4.311 / 0.00527|
+|2048|7.076 / 0.131|9.578 / 0.0938|
+|8192|40.808 / 2.045|37.462 / 1.493|
+
+Historical 8-vCPU placement study: `--map-by node` spreads ranks round-robin; `--map-by slot` fills each node before the next. A strip boundary between two ranks on different VMs costs remote traffic, while same-VM neighbours can use shared memory. Slot mapping concentrated ranks locally in that allocation. This does not establish that slot is always optimal. Do not reuse the old eight-slot allocation on the current four-vCPU guest.
+
+Lea weak scaling: (P,N,time)=(1,257,0.003922 s), (2,363,3.505 s), (3,444,3.665 s). Interior workload per rank is roughly fixed, N−1 proportional to sqrt(P). Efficiency T1/TP drops to about 0.112% and 0.107%. Lynn local weak study is much closer to ideal at P=2 and at the alternate P=3,N=1770; P=3,N=1774 was anomalous and retained as such, P=4 time increases to ~0.99 s vs ~0.69 s at P=1. Weak scaling tests work per rank, not fixed total workload.
+
+### Lynn's matched comparative study
+
+At N=8192, P=4, two-VM historical node/slot comparison: strips 24.6/0.50 s, blocks 13.6/0.56 s. A separate same-session placement experiment reduced strips 27.7 to 17.8 s when crossing boundaries were reduced; blocks were 16.3–17.3 s. This supports traffic-volume and placement explanations, not a universal crossover.
+
+Three-VM bracketed blocks/strips/blocks measurements (50 steps, each median of three):
+
+| N | P | Blocks before (s) | Strips (s) | Blocks after (s) |
+|---:|---:|---:|---:|---:|
+|512|6|9.787|16.408|15.715|
+|512|8|8.808|10.130|18.269|
+|2048|6|11.804|30.073|19.553|
+|2048|8|13.163|31.618|33.428|
+|8192|6|34.098|111.899|58.039|
+|8192|8|53.922|125.407|55.018|
+
+Network state changed; bracket values are not interchangeable. At N=8192 blocks are faster in both brackets, but exact speedup is session-dependent. Separate 3-VM strong scaling for P=1,2,3,4,6 shows distributed slower than local for tested N=512/2048/8192. At N=8192 blocks P=1 1.631 s, P=6 47.520 s (S=0.0343). No measured distributed-vs-local crossover. Sources: `results/performance/lynn_3vm_pair_{blocks,strips,blocks2}.csv`, `lynn_3vm_scaling_{blocks,strips}.csv`, `lynn_strong_local_heat-lynn.csv`, `lynn_weak_local_heat-lynn.csv`, `lea_placement_summary/placement_summary.csv`, `lea_strips_scaling_summary/`, `lea_final_summary/`.
+
+## E. Model and mandatory questions
+
+Let c be seconds per interior update. For an ideal homogeneous system, per-step Tcomp≈cL²/P. An interior strip exchanges two rows of N+1 doubles: Tcomm≈2[ts+8(N+1)tw]. For a rectangular block, approximate Tcomm≈2[ts+8 nx tw]+2[ts+8 ny tw], with local widths nx, heights ny; actual edge ranks have fewer neighbours. For square blocks nx≈ny≈L/sqrt(P). P=1 has no real halo traffic. This is a critical-path approximation; use actual per-rank neighbours and local/remote link parameters for placement-aware prediction. Do not double count send and receive if modeled as simultaneous full-duplex phases. Per-step T≈Tcomp+Tcomm; K steps multiply by K. The original model uses Lynn's earlier fit ts=8.4247 ms, tw=2.14708e-6 s/B, c=0.596 ns/point. New pairwise fits above are separate sessions and should not silently replace that calibration.
+
+### Part 3: prediction and check
+
+| N | P | Model strips / blocks (ms/step) | Predicted faster | Measured comparison |
+|---:|---:|---:|---|---|
+|512|4|34.44 / 51.29|Strips|Small-grid noisy; not robust|
+|2048|4|87.79 / 104.6|Strips|Two-VM blocks often faster; model misses placement|
+|8192|4|308.2 / 325.1|Strips|24.6 vs 13.6 s in historical two-VM study|
+|512|8|34.42 / 46.88|Strips|Three-VM brackets disagree|
+|2048|8|87.48 / 86.75|Blocks narrowly|Three-VM brackets disagree|
+|8192|8|303.2 / 249.7|Blocks|125.4 vs 53.9–55.0 s, brackets|
+
+The prediction is based on the measured-session model, not a claim that the P=4 and P=8 measurements share the same network. Corner ghosts question answered in Section C. Source: `results/performance/lynn_prediction_measured_3vm.txt`, `lynn_3vm_pred_vs_meas.png`.
+
+### Part 4: four required answers
+
+1. When does distribution pay off? No measured crossover for N<=8192 in the tested distributed scaling series. The original model also predicts speedup <1 for these sizes. It predicts blocks vs strips crossover near N=1982 at P=8 and N=2951 at P=6; these are decomposition crossovers, not local-vs-distributed crossovers. No reliable measured local-vs-distributed crossover should be extrapolated from missing data.
+
+2. Why do model and measurement disagree? Relay/direct path changes, shared uplink contention, differing node compute rates, cache/memory effects and rank placement violate homogeneous independent-link assumptions. For example at P=8,N=8192 the model predicts 50*0.3032=15.16 s strips and 50*0.2497=12.49 s blocks; measured bracketed times are much larger. This is model-vs-measurement comparison, not evidence of a fixed error under identical network conditions. P=4 blocks beat the model's strip preference in the cited two-VM study because fewer remote bytes and shared links matter.
+
+3. Real cluster ts≈1 microsecond? Holding slow measured tw fixed, at N=8192,P=8 blocks predicted S≈0.19, still below 1. With both ts=1 microsecond and 1 GB/s bandwidth, predicted S≈7.84, E≈98%, and communication share≈2%; this second scenario changes two parameters. Predictions, not measurements. At N=512,P=8 blocks S≈5.26 in the fast-link scenario. See `lynn_prediction_ts1us.txt` and `lynn_prediction_ts1us_bw1GBs.txt`.
+
+4. Advice for Tailscale: use one VM for small/moderate jobs, prefer locality-aware rank placement, avoid oversubscription, check direct vs DERP before and after every run, measure all links and use blocks when large remote halos dominate. Increase N only within memory and stability constraints; use checkpointed raw outputs. If performance matters, use a stable wired/direct high-bandwidth network. Distributed execution here demonstrates correctness and communication costs, not guaranteed acceleration.
+
+## F. Contributions, limitations and submission
+
+Karl: mathematical tasks, serial reference, verification/stability/convergence and independent validation. Lea: cluster coordination, network benchmarking, 1D strips, halo exchange/reconstruction, correctness, strong/weak scaling, placement, raw evidence, analysis and selected serial baselines. Lynn: Cartesian blocks, verification, local and distributed comparative study, model predictions and visualization. Each member maintains a VM. GPU optional extension not attempted.
+
+Coverage is partial where required large-message sweeps, all-slot strong scaling, matched serial baselines on every VM, and complete network metadata are absent. Recurrent guest soft lockups were observed; their root cause is not established. Raw successful and failed runs are retained, and regenerated Lea final summaries were verified byte-for-byte. No omitted measurements are fabricated. Final figures, exact source paths and raw logs are in the merged PRs #1, #8, #12–14. The background solutions PDF must be independently checked against all nonoptional tasks. Full verbatim LLM transcripts and metadata (including unused interactions) must be supplied separately; the current Member 2 index is not a complete transcript. The final team must review and approve the report, compare Lynn's independent version, confirm physical network details, and rehearse the 10-minute three-VM Cases 1 and 2 demo with heatmaps and changing N/P. This is a review candidate, not a claim of fully satisfied submission requirements.
