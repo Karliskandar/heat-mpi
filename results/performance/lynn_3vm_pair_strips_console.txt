@@ -1,0 +1,6 @@
+strips N=512 P=6: total=16.408s comp=0.0258674s comm=16.3905s share=1.00
+strips N=512 P=8: total=10.1302s comp=0.0114851s comm=10.1291s share=1.00
+strips N=2048 P=6: total=30.073s comp=0.206407s comm=29.894s share=0.99
+strips N=2048 P=8: total=31.618s comp=0.189759s comm=31.4213s share=0.99
+strips N=8192 P=6: total=111.899s comp=2.24674s comm=111.234s share=0.99
+strips N=8192 P=8: total=125.407s comp=1.59455s comm=124.689s share=0.99

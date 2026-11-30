@@ -254,29 +254,14 @@ The unstable simulation reaches approximately 2.54 million in maximum absolute t
 
 The production serial solver continues rejecting r > 0.25.
 
-## 11. MPI Implementation Plan
+## 11. MPI Implementation Status
 
-### 1D Strip Decomposition
+Both decompositions are implemented and validated against the serial solver (bit-for-bit output):
 
-Each rank owns a contiguous range of interior rows.
-
-Neighbouring ranks exchange ghost rows using MPI communication.
-
-### 2D Block Decomposition
-
-Ranks are arranged in a two-dimensional Cartesian topology.
-
-Each rank exchanges boundary rows and columns with neighbouring ranks.
-
-### Correctness
-
-Parallel output will be compared against the serial reference for multiple cases, grid sizes, and process counts.
-
-### Performance
-
-After correctness is validated, the team will measure communication and computation times, strong and weak scaling, speedup, and parallel efficiency.
-
-These distributed features are not yet claimed as completed.
+- **1D strips** (`heat_strips`): each rank owns a contiguous range of rows; ghost rows are exchanged with `MPI_Sendrecv`.
+- **2D blocks** (`heat_blocks`): ranks form a 2D Cartesian grid (`MPI_Dims_create` / `MPI_Cart_create`); ghost rows and columns are exchanged with `MPI_Sendrecv` (columns via `MPI_Type_vector`).
+- **Correctness:** `scripts/run_mpi_tests.py` compares MPI output with the serial output for several cases, grid sizes and process counts. Blocks on 3 VMs: 12/12 identical (`results/blocks/lynn_blocks_3vm_correctness_rerun.txt`). Strips: see `results/member2/`.
+- **Performance:** strong/weak scaling, strips vs blocks, placement and the performance model are in `results/performance/`, `results/network/` and the report.
 
 ## 12. Repository Structure
 
@@ -323,4 +308,67 @@ The project is under active development as part of the Parallel Programming cour
 Design, tests and the corner-ghost answer: [docs/member3_blocks.md](docs/member3_blocks.md).
 ## Member 2 — MPI strips and network tools
 
-The proposed Member 2 implementation adds `heat_strips`, `hello_mpi` and `mpi_pingpong` CMake targets when MPI is available. Install `openmpi-bin` and `libopenmpi-dev` before configuring the project. See [Member 2 setup and verification](docs/member2_setup.md) for local/cluster commands, CLI, halo debugging, correctness checks and network benchmarks. Local MPI verification passed 48/48 correctness tests under WSL2. Distributed cluster validation remains pending.
+The proposed Member 2 implementation adds `heat_strips`, `hello_mpi` and `mpi_pingpong` CMake targets when MPI is available. Install `openmpi-bin` and `libopenmpi-dev` before configuring the project. See [Member 2 setup and verification](docs/member2_setup.md) for local/cluster commands, CLI, halo debugging, correctness checks and network benchmarks. Local MPI verification passed 48/48 correctness tests under WSL2, and the strips code was also validated on the three-VM cluster (see `results/member2/`).
+
+
+## Running on the cluster (Open MPI over Tailscale)
+
+Every VM builds its own executable from the same sources:
+
+    cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j
+
+Example hostfile (`results/cluster/lynn_hostfile_lynn_karl_lea.txt`; `slots` = number of ranks allowed on that VM, equal to its vCPU count):
+
+    heat-lynn slots=4
+    heat-karl slots=2
+    heat-lea slots=4
+
+Run on one VM:
+
+    mpirun -np 4 ./build/heat_blocks --case 2 --N 512 --r 0.2 --steps 50 --out out.bin
+
+Run across the VMs (launch from `heat-lynn`; the repository must be at the same path on every VM):
+
+    mpirun --hostfile results/cluster/lynn_hostfile_lynn_karl_lea.txt --map-by node \
+      --mca oob_tcp_if_include tailscale0 --mca btl_tcp_if_include tailscale0 \
+      --mca pml ob1 --mca btl self,vader,tcp --mca mpi_yield_when_idle 1 \
+      -np 6 /home/mpi/heat-mpi/build/heat_blocks --case 2 --N 2048 --r 0.2 --steps 50 --out out.bin
+
+`--map-by node` places ranks round-robin over the VMs (use it to force network traffic); `--map-by slot` fills the first VM before the next one.
+
+## Command-line options
+
+`heat_serial`, `heat_strips` and `heat_blocks` share these options:
+
+| Option | Meaning |
+|---|---|
+| `--case 1\|2\|V` | Case 1 (four hot edges), Case 2 (hot top/bottom), Case V (analytic verification) |
+| `--N n` | grid intervals per side |
+| `--steps k` | number of time steps |
+| `--r r` | `alpha*dt/h^2`, must satisfy `0 < r <= 0.25` |
+| `--out file` | binary output file (written by rank 0) |
+| `--decomp serial\|strips\|blocks` | must match the executable |
+
+Extra options: `heat_strips --debug-halos` (print the ghost rows exchanged); `heat_blocks --py PY --px PX` (process-grid shape, default chosen automatically; `PY*PX` must equal `-np`). `mpi_pingpong` takes no options and must run with exactly 2 ranks.
+
+## Scripts
+
+| Script | Purpose |
+|---|---|
+| `scripts/run_mpi_tests.py` | serial vs strips/blocks output comparison (correctness) |
+| `scripts/run_bench.py` | timing sweeps (median of repeats) over N and P, writes csv and raw output |
+| `scripts/run_network_pair.sh` | ping-pong between two hosts or on one VM, with latency/bandwidth fit |
+| `scripts/fit_network.py` | fits `t = ts + m*tw` to ping-pong results |
+| `scripts/model_predict.py` | performance-model predictions for strips and blocks |
+| `scripts/plot_*.py` | figures (convergence, stability, decomposition, scaling, comparisons, heat map) |
+
+Example correctness run:
+
+    python3 scripts/run_mpi_tests.py --decomp blocks --process-counts 3 6 --N-values 8 17 \
+      --candidate-template 'mpirun -np {P} ./build/heat_blocks --case {case} --N {N} --r {r} --steps {steps} --decomp {decomp} --out {out}'
+
+## Results layout
+
+`results/serial`, `results/strips`, `results/blocks`: correctness and numerical results.
+`results/performance`: timings, model predictions and plots. `results/network`: ping-pong data and fits.
+`results/cluster`: hostfiles, placement and launch evidence. `llm_log/`: AI interaction log.

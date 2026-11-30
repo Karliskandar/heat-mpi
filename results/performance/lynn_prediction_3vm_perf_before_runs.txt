@@ -1,0 +1,1 @@
+Prediction before 3-VM perf runs (P=6, node, lea/karl/lynn alternating): strips 5 crossing links ~328 kB/step, blocks 7 links ~196 kB/step total; expect blocks faster than strips by ~1.5-2x for N>=2048 (as on 2 VMs). Absolute times depend on network path.

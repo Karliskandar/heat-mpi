@@ -1,0 +1,9 @@
+Mon Nov 30 07:32:47 PM UTC 2026
+== lynn -> heat-lea
+pong from heat-lea (100.121.135.101) via DERP(par) in 200ms
+pong from heat-lea (100.121.135.101) via DERP(par) in 205ms
+direct connection not established
+== lynn -> heat-karl
+pong from heat-karl (100.121.135.42) via DERP(par) in 138ms
+pong from heat-karl (100.121.135.42) via DERP(par) in 220ms
+direct connection not established

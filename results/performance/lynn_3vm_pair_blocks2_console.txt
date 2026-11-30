@@ -1,0 +1,6 @@
+blocks N=512 P=6: total=15.7147s comp=0.024223s comm=15.7133s share=1.00
+blocks N=512 P=8: total=18.2692s comp=0.0156695s comm=18.2682s share=1.00
+blocks N=2048 P=6: total=19.5534s comp=0.224382s comm=19.3789s share=0.99
+blocks N=2048 P=8: total=33.4279s comp=0.220076s comm=33.306s share=1.00
+blocks N=8192 P=6: total=58.0385s comp=2.74998s comm=56.1308s share=0.97
+blocks N=8192 P=8: total=55.0176s comp=1.94829s comm=54.3142s share=0.99

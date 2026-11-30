@@ -1,6 +1,6 @@
 # Heat MPI — Shared Testing Tracker
 
-Last audit: 2026-11-28
+Last audit: 2026-11-30
 Reference main commit: 3c291a0
 
 ## Ownership and evidence policy
@@ -34,7 +34,7 @@ This is an operational division of work, not a change to the professor's require
 | Local ping-pong inside each Ubuntu VM | Each VM owner; Lea coordinates | Each VM owner | TODO — inventory existing measurements first |
 | Lea–Karl inter-VM ping-pong | Lea coordinates; Karl assists | Lea (optimized sweep); Karl (VM participant) | PARTIAL — Lea completed one optimized 8 B–1 MiB sweep; raw CSV and fitted parameters pending upload; Karl has not yet completed a separate confirmed benchmark |
 | Lea–Lynn inter-VM ping-pong | Lea / Lynn | Pending | TODO |
-| Karl–Lynn inter-VM ping-pong | Lea coordinates; Karl / Lynn execute | Pending | TODO |
+| Karl–Lynn inter-VM ping-pong | Lea coordinates; Karl / Lynn execute | Lynn | PARTIAL — Lynn–Karl sweep 8 B–256 KiB (stopped at 256 KiB: larger messages take about 35 s each at about 0.47 MB/s); fit ts = 8.42 ms, tw = 2.147e-6 s/B, 0.466 MB/s; `results/network/lynn_karl_20261129T164909Z_*`; PR #13 |
 | Final pairwise latency, inverse bandwidth and bandwidth estimates | Lea | Team supplies measurements | TODO — preserve raw CSV, fit range, repetitions, placement and network condition; distinguish WSL, VM-local and inter-VM results |
 
 ## Part 1 — Serial and Numerical (Member 1)
@@ -68,7 +68,7 @@ This is an operational division of work, not a change to the professor's require
 | Local 60-case correctness | Lynn | Lynn | DONE — 60/60 byte-for-byte comparisons; results/blocks/lynn_blocks_vs_serial.txt |
 | Halo debugging and visual evidence | Lynn | Lynn | DONE — results/blocks/ halo diagnostics, decomposition figure and heatmap |
 | Independent correctness review | Lynn (solver); Karl (review) | Karl | DONE — 13/13 local tests passed on heat-karl (x86-64); results/blocks/karl_local_validation.md |
-| Multi-VM numerical correctness | Lynn; Karl assists with reference, Lea with cluster | Team | TODO |
+| Multi-VM numerical correctness | Lynn; Karl assists with reference, Lea with cluster | Lynn (blocks on 3 VMs) | DONE — blocks 12/12 bitwise identical to serial on heat-lynn + heat-karl + heat-lea, Cases 1/2/V, N=8,17, P=3,6; `results/blocks/lynn_blocks_3vm_correctness_rerun.txt`, `lynn_blocks_3vm_correctness.png`; PR #13 and the 3-VM PR |
 
 ## Part 4 — Performance (collaborative; Lynn coordinates final analysis)
 
@@ -85,9 +85,9 @@ This is an operational division of work, not a change to the professor's require
 | Lynn's local comparative weak scaling (strips AND blocks) | Lynn | DONE — results/performance/lynn_weak_local_heat-lynn.csv, raw results and plot; anomaly documented |
 | Lynn's process-grid shape study and anomaly diagnostics | Lynn | DONE — results/performance/lynn_shape_study_N8192_P4.txt and lynn_anomaly_N1774_P3_diag.csv |
 | Final controlled multi-VM 1D performance | Lea; Team assists | PARTIAL — pilots above; agree missing configurations with Lynn |
-| Final controlled multi-VM 2D performance | Lynn; Team assists | TODO |
-| Final communication model parameters | Lea (measurement); Lynn (model integration) | PARTIAL — local and preliminary remote estimates; final controlled pairwise measurements pending |
-| Comparative 1D/2D model, speedup, efficiency, strong/weak scaling and graphs | Lynn (analysis lead); Lea and Karl supply datasets | PARTIAL — docs/member3_performance_model.md and analysis scripts merged in PR #8; final distributed measurements and calibration pending |
+| Final controlled multi-VM 2D performance | Lynn; Team assists | DONE — 2 VMs: strips vs blocks, placement and dose-response studies (`results/performance/lynn_2vm_*`, PR #13); 3 VMs: strips vs blocks at P=6,8, N=512/2048/8192, bracketed blocks/strips/blocks with pings before/mid/after (`lynn_3vm_pair_*`, `lynn_net_*_3vm_pair_runs.txt`); 3-VM strong scaling P=1,2,3,4,6 (`lynn_3vm_scaling_*`). Network switched direct to DERP relay during the session; compare only within one state. Failed first attempt in `results/performance/failed_attempts/` |
+| Final communication model parameters | Lea (measurement); Lynn (model integration) | PARTIAL — Lynn–Karl fit used by the model (ts = 8.42 ms, tw = 2.147e-6 s/B, tc = 0.596 ns/point); Lea's pairwise fits (Lea–Karl, Lea–Lynn, Karl–Lynn, VM-local) pending upload in PR #12 |
+| Comparative 1D/2D model, speedup, efficiency, strong/weak scaling and graphs | Lynn (analysis lead); Lea and Karl supply datasets | PARTIAL — model predictions vs 2-VM and 3-VM measurements done (`lynn_prediction_*.{csv,txt}`, `scripts/plot_3vm.py`, `lynn_3vm_pred_vs_meas.png`, `lynn_3vm_scaling.png`), plus ts = 1 µs and 1 GB/s predictions; final calibration with Lea's pairwise fits pending |
 
 Lea's local measurements and Lynn's comparative ARM-VM measurements are distinct datasets, not interchangeable duplicates: host, process counts, iteration counts and MPI settings differ. Preserve both and credit their respective contributors. Do not rerun either dataset merely because a different person coordinates the final analysis. Use matched workloads, timing definitions, compiler flags, placement and MPI settings for controlled comparisons; identify the serial versus P=1 MPI baseline. Keep preliminary network and scheduling results separate from final controlled results.
 
@@ -97,7 +97,7 @@ Lea's local measurements and Lynn's comparative ARM-VM measurements are distinct
 |---|---|
 | Lea | Publish existing 1D raw logs, CSVs, summaries, quick ping-pong source and fit with configuration and source provenance; label diagnostics and incomplete runs. Coordinate final missing network and 1D distributed measurements. |
 | Karl | Coordinate with Lea to obtain her existing Karl-Lea ping-pong CSV and benchmark configuration; provide matched serial reference timings where needed; independently validate the integrated 2D solver and verify the evidence inventory. |
-| Lynn | Review merged 2D and local performance results; coordinate final benchmark configurations, multi-VM 2D correctness, distributed scaling and model calibration. |
+| Lynn | Write the report sections (decomposition design and tests, performance, model, Part 3/4 answers, contributions); export LLM logs; rehearse the 3-VM demo. |
 | Team | Synchronize source versions and executable paths; agree on required missing configurations against the project PDF; run final controlled tests on the same private network or hotspot when available. |
 
 Use the directory conventions in `results/README.md`: new cluster/network evidence under `results/cluster/`, strip correctness under `results/strips/`, block correctness under `results/blocks/`, and performance datasets under `results/performance/`. Existing historical paths remain valid until a coordinated migration updates their references.

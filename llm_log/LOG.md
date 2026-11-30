@@ -45,3 +45,12 @@ https://chatgpt.com/share/6afc8b0a-58ec-83eb-90f3-4202a618ca8d
 
 Local experiments were conducted under WSL2.
 Distributed execution and inter-machine measurements remain pending.
+
+
+
+## Member 3 (Lynn Najm) — 2026-11-20 to 2026-11-30
+- Tool/model: Claude (Sonnet 5.5) in claude.ai (project "parallel programming") and Claude Code on the web.
+- Claude Code session: https://claude.ai/code/session_01GhaLVf51nvpnRbbDeH5J6H
+- Scope: 2D block decomposition and tests, cluster and network measurements (heat-lynn, heat-karl, heat-lea), two-VM and three-VM performance studies, performance model, plots, README and testing plan updates, and the report sections.
+- Files created or modified: `src/heat_blocks.cpp`, `src/block_grid.hpp`, `scripts/plot_3vm.py`, `scripts/plot_2vm_compare.py`, `README.md`, `docs/testing_plan.md`, `results/blocks/`, `results/performance/`, `results/network/`, `results/cluster/`.
+- Full verbatim transcripts: pending manual export into `llm_log/` Full transcripts: llm_log/lynn_chat_0*.md
